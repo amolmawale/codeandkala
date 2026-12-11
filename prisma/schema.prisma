@@ -1,0 +1,143 @@
+// ============================================================================
+// CODE & KALA — Prisma schema
+//
+// This schema mirrors the tables created by src/lib/db.ts (initSchema) so
+// Prisma can read and write the existing SQLite database without changes.
+// Timestamps are stored as TEXT (datetime('now')) to stay compatible with the
+// current data. JSON-style lists are stored as JSON strings.
+//
+// Commands:
+//   npx prisma validate   -> check this file
+//   npx prisma generate   -> regenerate the client in src/generated/prisma
+//   npx prisma studio     -> open a browser UI for the database
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model AdminUser {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  name         String
+  role         String @default("owner")
+  passwordHash String @map("password_hash")
+  createdAt    String @default(dbgenerated("(datetime('now'))")) @map("created_at")
+
+  @@map("admin_users")
+}
+
+model Service {
+  id           Int     @id @default(autoincrement())
+  slug         String  @unique
+  title        String
+  tagline      String
+  description  String
+  featuresJson String  @default("[]") @map("features_json")
+  iconName     String  @default("Sparkles") @map("icon_name")
+  href         String  @default("/services")
+  imageUrl     String  @default("") @map("image_url")
+  sortOrder    Int     @default(0) @map("sort_order")
+  isActive     Boolean @default(true) @map("is_active")
+  createdAt    String  @default(dbgenerated("(datetime('now'))")) @map("created_at")
+  updatedAt    String  @default(dbgenerated("(datetime('now'))")) @map("updated_at")
+
+  @@map("services")
+}
+
+model InvitationCategory {
+  id                 Int     @id @default(autoincrement())
+  slug               String  @unique
+  name               String
+  shortDescription   String  @map("short_description")
+  description        String
+  subcategoriesJson  String  @default("[]") @map("subcategories_json")
+  imageUrl           String  @default("") @map("image_url")
+  accentColor        String  @default("#B9684B") @map("accent_color")
+  sortOrder          Int     @default(0) @map("sort_order")
+  isFeatured         Boolean @default(true) @map("is_featured")
+  createdAt          String  @default(dbgenerated("(datetime('now'))")) @map("created_at")
+  updatedAt          String  @default(dbgenerated("(datetime('now'))")) @map("updated_at")
+
+  @@map("invitation_categories")
+}
+
+model PortfolioItem {
+  id               Int     @id @default(autoincrement())
+  slug             String  @unique
+  title            String
+  type             String  @default("invitation")
+  categorySlug     String  @map("category_slug")
+  categoryLabel    String  @map("category_label")
+  subcategory      String
+  shortDescription String  @map("short_description")
+  description      String
+  imageUrl         String  @default("") @map("image_url")
+  demoUrl          String? @map("demo_url")
+  isSample         Boolean @default(true) @map("is_sample")
+  isFeatured       Boolean @default(false) @map("is_featured")
+  tagsJson         String  @default("[]") @map("tags_json")
+  paletteJson      String  @default("[]") @map("palette_json")
+  sortOrder        Int     @default(0) @map("sort_order")
+  createdAt        String  @default(dbgenerated("(datetime('now'))")) @map("created_at")
+  updatedAt        String  @default(dbgenerated("(datetime('now'))")) @map("updated_at")
+
+  @@index([type], map: "idx_portfolio_type")
+  @@index([categorySlug], map: "idx_portfolio_category")
+  @@map("portfolio_items")
+}
+
+model Enquiry {
+  id                  Int     @id @default(autoincrement())
+  fullName            String  @map("full_name")
+  email               String
+  whatsapp            String
+  serviceRequired     String  @map("service_required")
+  invitationCategory  String? @map("invitation_category")
+  eventDate           String? @map("event_date")
+  budgetRange         String? @map("budget_range")
+  projectDescription  String  @map("project_description")
+  referenceImageUrl   String? @map("reference_image_url")
+  status              String  @default("New")
+  adminNotes          String? @map("admin_notes")
+  createdAt           String  @default(dbgenerated("(datetime('now'))")) @map("created_at")
+  updatedAt           String  @default(dbgenerated("(datetime('now'))")) @map("updated_at")
+
+  @@index([status], map: "idx_enquiries_status")
+  @@map("enquiries")
+}
+
+model Testimonial {
+  id          Int     @id @default(autoincrement())
+  clientName  String  @map("client_name")
+  clientRole  String  @map("client_role")
+  projectType String  @map("project_type")
+  quote       String
+  rating      Int     @default(5)
+  isVerified  Boolean @default(true) @map("is_verified")
+  isPublished Boolean @default(true) @map("is_published")
+  createdAt   String  @default(dbgenerated("(datetime('now'))")) @map("created_at")
+
+  @@map("testimonials")
+}
+
+model SiteSetting {
+  key       String @id
+  value     String
+  updatedAt String @default(dbgenerated("(datetime('now'))")) @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model NewsletterSubscriber {
+  id        Int    @id @default(autoincrement())
+  email     String @unique
+  createdAt String @default(dbgenerated("(datetime('now'))")) @map("created_at")
+
+  @@map("newsletter_subscribers")
+}

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F7F3ED;
+  --color-ivory-deep: #EFE8DD;
+  --color-charcoal: #242424;
+  --color-charcoal-soft: #4A4642;
+  --color-terracotta: #B9684B;
+  --color-terracotta-dark: #9B5238;
+  --color-terracotta-soft: #F3E5DE;
+  --color-sand: #E6DDD0;
+  --color-white: #FFFFFF;
+
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F7F3ED;
+  color: #242424;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #F7F3ED;
+  color: #242424;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Indian jaali / geometric artisan pattern overlay */
+.bg-kala-pattern {
+  background-image: radial-gradient(rgba(185, 104, 75, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(36, 36, 36, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #B9684B;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Dark Mode Theme (Warm Charcoal & Terracotta)
+   ============================================================================ */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #161514;
+  color: #F5EFE7;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .bg-kala-pattern {
+  background-image: radial-gradient(rgba(210, 125, 94, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(245, 239, 231, 0.06) 1px, transparent 1px);
+}
+
+/* Surface overrides */
+html[data-theme="dark"] .bg-\[\#F7F3ED\],
+html[data-theme="dark"] .bg-\[\#F7F3ED\]\/92,
+html[data-theme="dark"] .bg-\[\#F7F3ED\]\/60,
+html[data-theme="dark"] .bg-\[\#F7F3ED\]\/70 {
+  background-color: #161514 !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-white\/90 {
+  background-color: #211F1D !important;
+}
+
+html[data-theme="dark"] .bg-\[\#F3E5DE\] {
+  background-color: rgba(185, 104, 75, 0.2) !important;
+}
+
+/* Text overrides */
+html[data-theme="dark"] .text-\[\#242424\],
+html[data-theme="dark"] .text-\[\#242424\]\/85,
+html[data-theme="dark"] .text-\[\#242424\]\/80 {
+  color: #F5EFE7 !important;
+}
+
+html[data-theme="dark"] .text-\[\#4A4642\],
+html[data-theme="dark"] .text-\[\#4A4642\]\/80,
+html[data-theme="dark"] .text-\[\#242424\]\/70,
+html[data-theme="dark"] .text-\[\#242424\]\/20 {
+  color: #BDB4A8 !important;
+}
+
+/* Borders */
+html[data-theme="dark"] .border-\[\#242424\]\/8,
+html[data-theme="dark"] .border-\[\#242424\]\/10,
+html[data-theme="dark"] .border-\[\#242424\]\/12,
+html[data-theme="dark"] .border-\[\#242424\]\/15,
+html[data-theme="dark"] .border-\[\#242424\]\/20,
+html[data-theme="dark"] .border-\[\#242424\]\/25 {
+  border-color: rgba(245, 239, 231, 0.14) !important;
+}
+
+/* Primary charcoal buttons stay distinct & elevated in dark mode */
+html[data-theme="dark"] .bg-\[\#242424\] {
+  background-color: #2E2B28;
+}
+
+/* Inputs & selects in dark mode */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: #F5EFE7;
+  background-color: #1A1816;
+}
+
+/* Logo badge visibility in dark mode */
+html[data-theme="dark"] .ck-logo-light {
+  mix-blend-mode: normal !important;
+  background-color: #FFFFFF;
+  padding: 4px 6px;
+  border-radius: 10px;
+}

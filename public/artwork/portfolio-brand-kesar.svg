@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" fill="none">
+  <rect width="800" height="560" fill="#F7F3ED"/>
+  
+  
+  <g transform="translate(690,470)" opacity="0.14" stroke="#B9684B" stroke-width="1.2">
+    <circle r="150" />
+    <circle r="108" stroke-dasharray="4 6" />
+    <circle r="67.5" />
+    <line x1="0" y1="0" x2="150.0" y2="0.0" /><line x1="0" y1="0" x2="129.9" y2="75.0" /><line x1="0" y1="0" x2="75.0" y2="129.9" /><line x1="0" y1="0" x2="0.0" y2="150.0" /><line x1="0" y1="0" x2="-75.0" y2="129.9" /><line x1="0" y1="0" x2="-129.9" y2="75.0" /><line x1="0" y1="0" x2="-150.0" y2="0.0" /><line x1="0" y1="0" x2="-129.9" y2="-75.0" /><line x1="0" y1="0" x2="-75.0" y2="-129.9" /><line x1="0" y1="0" x2="-0.0" y2="-150.0" /><line x1="0" y1="0" x2="75.0" y2="-129.9" /><line x1="0" y1="0" x2="129.9" y2="-75.0" />
+  </g>
+
+  <rect x="92" y="84" width="290" height="392" rx="20" fill="#242424"/>
+  <circle cx="237" cy="240" r="64" stroke="#D9A760" stroke-width="1.5"/>
+  <text x="237" y="254" text-anchor="middle" fill="#F7F3ED" font-family="Georgia, serif" font-size="42">K</text>
+  <text x="237" y="344" text-anchor="middle" fill="#F7F3ED" font-family="Georgia, serif" font-size="22" letter-spacing="3">KESAR &amp; CLAY</text>
+  <text x="237" y="370" text-anchor="middle" fill="#D9A760" font-family="sans-serif" font-size="10" letter-spacing="3">BOTANICAL SKINCARE</text>
+  <rect x="412" y="84" width="296" height="184" rx="18" fill="#FFFFFF" stroke="#242424" stroke-opacity="0.1"/>
+  <rect x="440" y="114" width="54" height="124" rx="10" fill="#B9684B"/>
+  <rect x="506" y="114" width="54" height="124" rx="10" fill="#D9A760"/>
+  <rect x="572" y="114" width="54" height="124" rx="10" fill="#242424"/>
+  <rect x="638" y="114" width="44" height="124" rx="10" fill="#F7F3ED" stroke="#242424" stroke-opacity="0.12"/>
+  <rect x="412" y="292" width="296" height="184" rx="18" fill="#B9684B"/>
+  <text x="444" y="366" fill="#FFFFFF" font-family="Georgia, serif" font-size="28">Identity Suite</text>
+  <text x="444" y="400" fill="#F7F3ED" fill-opacity="0.85" font-family="sans-serif" font-size="12">Logo · Packaging · Social Kit</text>
+
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" fill="none">
+  <rect width="800" height="560" fill="#F7F3ED"/>
+  
+    
+  <g transform="translate(680,95)" opacity="0.16" stroke="#8B5E4B" stroke-width="1.2">
+    <circle r="165" />
+    <circle r="118.8" stroke-dasharray="4 6" />
+    <circle r="74.25" />
+    <line x1="0" y1="0" x2="165.0" y2="0.0" /><line x1="0" y1="0" x2="142.9" y2="82.5" /><line x1="0" y1="0" x2="82.5" y2="142.9" /><line x1="0" y1="0" x2="0.0" y2="165.0" /><line x1="0" y1="0" x2="-82.5" y2="142.9" /><line x1="0" y1="0" x2="-142.9" y2="82.5" /><line x1="0" y1="0" x2="-165.0" y2="0.0" /><line x1="0" y1="0" x2="-142.9" y2="-82.5" /><line x1="0" y1="0" x2="-82.5" y2="-142.9" /><line x1="0" y1="0" x2="-0.0" y2="-165.0" /><line x1="0" y1="0" x2="82.5" y2="-142.9" /><line x1="0" y1="0" x2="142.9" y2="-82.5" />
+  </g>
+
+    
+  <g transform="translate(115,470)" opacity="0.12" stroke="#8B5E4B" stroke-width="1.2">
+    <circle r="140" />
+    <circle r="100.8" stroke-dasharray="4 6" />
+    <circle r="63" />
+    <line x1="0" y1="0" x2="140.0" y2="0.0" /><line x1="0" y1="0" x2="121.2" y2="70.0" /><line x1="0" y1="0" x2="70.0" y2="121.2" /><line x1="0" y1="0" x2="0.0" y2="140.0" /><line x1="0" y1="0" x2="-70.0" y2="121.2" /><line x1="0" y1="0" x2="-121.2" y2="70.0" /><line x1="0" y1="0" x2="-140.0" y2="0.0" /><line x1="0" y1="0" x2="-121.2" y2="-70.0" /><line x1="0" y1="0" x2="-70.0" y2="-121.2" /><line x1="0" y1="0" x2="-0.0" y2="-140.0" /><line x1="0" y1="0" x2="70.0" y2="-121.2" /><line x1="0" y1="0" x2="121.2" y2="-70.0" />
+  </g>
+
+    <rect x="165" y="58" width="470" height="444" rx="28" fill="#FFFFFF" stroke="#8B5E4B" stroke-opacity="0.28" stroke-width="1.5"/>
+    <path d="M400 100 C515 100 585 168 585 270 L585 462 L215 462 L215 270 C215 168 285 100 400 100 Z" fill="#F7F3ED" stroke="#8B5E4B" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M310 218 Q400 264 490 218" stroke="#8B5E4B" stroke-width="2" fill="none"/>
+   <circle cx="342" cy="238" r="10" fill="#B9684B" fill-opacity="0.45"/>
+   <circle cx="400" cy="252" r="12" fill="#D4A857" fill-opacity="0.55"/>
+   <circle cx="458" cy="238" r="10" fill="#B9684B" fill-opacity="0.45"/>
+   <text x="400" y="194" text-anchor="middle" fill="#8B5E4B" font-family="Georgia, serif" font-size="28">✦ ❖ ✦</text>
+    <text x="400" y="346" text-anchor="middle" fill="#8B5E4B" font-family="sans-serif" font-size="12" letter-spacing="3.5">BABY SHOWER · HOUSEWARMING · FESTIVALS</text>
+    <text x="400" y="394" text-anchor="middle" fill="#242424" font-family="Georgia, serif" font-size="34">Special Occasions</text>
+    <line x1="335" y1="416" x2="465" y2="416" stroke="#8B5E4B" stroke-width="1.2"/>
+  
+</svg>

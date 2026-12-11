@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" fill="none">
+  <rect width="800" height="560" fill="#F7F3ED"/>
+  
+  <rect x="112" y="92" width="330" height="206" rx="16" fill="#242424"/>
+  <text x="150" y="168" fill="#F7F3ED" font-family="Georgia, serif" font-size="30">Atelier Kala</text>
+  <text x="150" y="198" fill="#B9684B" font-family="sans-serif" font-size="11" letter-spacing="3">MONOGRAM &amp; PRINT SUITE</text>
+  <line x1="150" y1="226" x2="290" y2="226" stroke="#F7F3ED" stroke-opacity="0.25"/>
+  <rect x="358" y="236" width="330" height="206" rx="16" fill="#FFFFFF" stroke="#B9684B" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="523" cy="316" r="36" stroke="#B9684B" stroke-width="1.5"/>
+  <text x="523" y="326" text-anchor="middle" fill="#242424" font-family="Georgia, serif" font-size="24">AK</text>
+  <text x="523" y="388" text-anchor="middle" fill="#242424" fill-opacity="0.65" font-family="sans-serif" font-size="11" letter-spacing="2.5">STATIONERY &amp; COLLATERAL</text>
+
+</svg>
