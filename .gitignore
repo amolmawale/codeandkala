@@ -20,13 +20,15 @@
 /public/uploads/*
 !/public/uploads/.gitkeep
 
-# Environment files
+# Environment files (never commit secrets)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production
-.env.production.local
+.env.*
+!.env.example
+
+# Cloudflare build output & local secrets
+/.open-next/
+/.wrangler/
+.dev.vars
 
 # Logs & misc
 npm-debug.log*

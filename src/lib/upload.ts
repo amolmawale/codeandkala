@@ -1,6 +1,11 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import {
+  getStorageBucket,
+  getSupabaseAdmin,
+  isSupabaseStorageConfigured,
+} from "./supabase";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 
@@ -41,6 +46,54 @@ function hasValidMagicBytes(buffer: Buffer, mime: string): boolean {
   return false;
 }
 
+async function saveToSupabase(
+  buffer: Buffer,
+  mime: string,
+  folder: "references" | "categories" | "portfolio",
+  safeName: string
+): Promise<{ url: string; filename: string }> {
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    throw new Error("Supabase Storage is not configured.");
+  }
+
+  const bucket = getStorageBucket();
+  const objectPath = `${folder}/${safeName}`;
+
+  const { error } = await supabase.storage.from(bucket).upload(objectPath, buffer, {
+    contentType: mime,
+    upsert: false,
+    cacheControl: "3600",
+  });
+
+  if (error) {
+    throw new Error(`Image upload failed: ${error.message}`);
+  }
+
+  const { data } = supabase.storage.from(bucket).getPublicUrl(objectPath);
+  return { url: data.publicUrl, filename: safeName };
+}
+
+function saveToLocalDisk(
+  buffer: Buffer,
+  folder: "references" | "categories" | "portfolio",
+  safeName: string
+): { url: string; filename: string } {
+  const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+  fs.mkdirSync(uploadDir, { recursive: true });
+  fs.writeFileSync(path.join(uploadDir, safeName), buffer);
+  return {
+    url: `/uploads/${folder}/${safeName}`,
+    filename: safeName,
+  };
+}
+
+/**
+ * Saves an uploaded image.
+ *
+ * - When NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY are set → Supabase Storage
+ * - Otherwise → local public/uploads (fine for npm run dev)
+ */
 export async function saveUploadedImage(
   file: Blob & { name?: string },
   folder: "references" | "categories" | "portfolio" = "references"
@@ -63,15 +116,11 @@ export async function saveUploadedImage(
     throw new Error("File contents do not match a valid image format.");
   }
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-  fs.mkdirSync(uploadDir, { recursive: true });
-
   const safeName = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${ext}`;
-  const filePath = path.join(uploadDir, safeName);
-  fs.writeFileSync(filePath, buffer);
 
-  return {
-    url: `/uploads/${folder}/${safeName}`,
-    filename: safeName,
-  };
+  if (isSupabaseStorageConfigured()) {
+    return saveToSupabase(buffer, file.type, folder, safeName);
+  }
+
+  return saveToLocalDisk(buffer, folder, safeName);
 }

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codeandkala",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Non-secret settings for the live site. Secrets (SESSION_SECRET,
+  // ADMIN_PASSWORD, DATABASE_AUTH_TOKEN, SUPABASE_SERVICE_ROLE_KEY)
+  // are added with `wrangler secret put` and must NOT be written here.
+  "vars": {
+    "APP_ENV": "live",
+    "NEXT_PUBLIC_SITE_URL": "https://codeandkala.com",
+    "COOKIE_SECURE": "true",
+    "DATABASE_URL": "libsql://codeandkala-codeandkala.aws-ap-south-1.turso.io",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://pnttjrjpxpuyqrobbqgo.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_FQJLJfJqXLniBEomVcPspA_mK4ItP7g",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_FQJLJfJqXLniBEomVcPspA_mK4ItP7g",
+    "SUPABASE_STORAGE_BUCKET": "codeandkala-media"
+  }
+}

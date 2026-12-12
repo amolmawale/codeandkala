@@ -33,7 +33,7 @@ export const enquiryCreateSchema = z.object({
     .trim()
     .min(10, "Please tell us a bit more about your project (at least 10 characters).")
     .max(3000, "Project description is too long."),
-  reference_image_url: z.string().trim().max(500).optional().nullable(),
+  reference_image_url: z.string().trim().max(1000).optional().nullable(),
   // Honeypot field for spam protection (must stay empty)
   company_website: z.string().max(0, "Spam detected.").optional(),
 });

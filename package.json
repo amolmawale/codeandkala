@@ -12,12 +12,16 @@
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "postinstall": "prisma generate"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
     "@prisma/adapter-libsql": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.1.1",
     "dotenv": "^18.0.10",
     "lucide-react": "^0.511.0",
@@ -28,6 +32,7 @@
     "zod": "^3.25.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4.1.8",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.4",
@@ -35,6 +40,7 @@
     "prisma": "^7.10.1",
     "tailwindcss": "^4.1.8",
     "tsx": "^4.19.4",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "wrangler": "^4.173.1"
   }
 }
