@@ -14,7 +14,7 @@
     "db:studio": "prisma studio",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:deploy": "node scripts/assert-production-branch.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "postinstall": "prisma generate"
   },
   "dependencies": {
