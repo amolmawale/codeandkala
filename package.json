@@ -16,6 +16,7 @@
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "node scripts/assert-production-branch.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "release": "git checkout production && git merge main && git push origin production && git checkout main",
     "postinstall": "prisma generate"
   },
   "dependencies": {
