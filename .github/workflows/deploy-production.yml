@@ -1,0 +1,51 @@
+name: Deploy Production
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & deploy to Cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+
+    steps:
+      - name: Checkout production
+        uses: actions/checkout@v4
+        with:
+          ref: production
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build OpenNext Cloudflare bundle
+        run: npm run cf:build
+        env:
+          APP_ENV: live
+          NEXT_PUBLIC_SITE_URL: https://codeandkala.com
+          COOKIE_SECURE: "true"
+          # Prisma generate fallback only during install/build tooling
+          DATABASE_URL: file:./data/codeandkala.db
+          NEXT_PUBLIC_SUPABASE_URL: https://pnttjrjpxpuyqrobbqgo.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_FQJLJfJqXLniBEomVcPspA_mK4ItP7g
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_FQJLJfJqXLniBEomVcPspA_mK4ItP7g
+          SUPABASE_STORAGE_BUCKET: codeandkala-media
+
+      - name: Deploy Worker
+        run: npx opennextjs-cloudflare deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
