@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How CODE & KALA collects, uses, and protects your personal and project information.",
+    "How Code & कला collects, uses, and protects your personal and project information.",
 };
 
 export default async function PrivacyPolicyPage() {

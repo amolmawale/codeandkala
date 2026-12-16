@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Start your digital invitation, website development, or branding project with CODE & KALA.",
+    "Start your digital invitation, website development, or branding project with Code & कला.",
 };
 
 export default async function ContactPage({
@@ -23,7 +23,7 @@ export default async function ContactPage({
   const params = await searchParams;
   const settings = await getSiteSettings();
   const whatsappUrl = `https://wa.me/${settings.whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent(
-    "Hello CODE & KALA! I would like to enquire about a project."
+    "Hello Code & कला! I would like to enquire about a project."
   )}`;
 
   return (

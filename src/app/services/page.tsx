@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore CODE & KALA's creative digital services: Website Development, Digital Invitation Websites, and Graphic Design & Branding.",
+    "Explore Code & कला's creative digital services: Website Development, Digital Invitation Websites, and Graphic Design & Branding.",
 };
 
 export default async function ServicesPage() {

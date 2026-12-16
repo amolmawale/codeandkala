@@ -173,7 +173,7 @@ export async function seedDatabaseIfEmpty(db: Client) {
       process.env.ADMIN_EMAIL || "admin@codeandkala.com"
     ).toLowerCase();
     const password = process.env.ADMIN_PASSWORD || "CodeAndKala@2026";
-    const name = process.env.ADMIN_NAME || "Code & Kala Admin";
+    const name = process.env.ADMIN_NAME || "Code & कला Admin";
 
     await db.execute({
       sql: `INSERT INTO admin_users (email, name, role, password_hash) VALUES (?, ?, 'owner', ?)`,
@@ -286,7 +286,7 @@ export async function getDb(): Promise<Client> {
         ? new URL(config.url.replace(/^libsql:/, "https:")).host
         : "local file";
       console.info(
-        `[CODE & KALA] APP_ENV=${getAppEnv()} · database: ${target}`
+        `[Code & कला] APP_ENV=${getAppEnv()} · database: ${target}`
       );
       const db = createClient(config);
       await initSchema(db, isRemoteUrl(config.url));

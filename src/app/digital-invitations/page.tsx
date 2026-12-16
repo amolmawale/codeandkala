@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Digital Invitations",
   description:
-    "Explore bespoke digital invitation websites for Weddings, Birthdays, Engagements, Anniversaries, and Special Occasions crafted by CODE & KALA.",
+    "Explore bespoke digital invitation websites for Weddings, Birthdays, Engagements, Anniversaries, and Special Occasions crafted by Code & कला.",
 };
 
 const INVITE_FEATURES = [
@@ -203,7 +203,7 @@ export default async function DigitalInvitationsPage() {
             </h2>
             <p className="text-[#4A4642] mt-3 leading-relaxed">
               Search by theme, occasion, or style. All items below are curated
-              sample designs created by CODE &amp; KALA to demonstrate what we
+              sample designs created by Code &amp; कला to demonstrate what we
               can craft for your event.
             </p>
           </div>

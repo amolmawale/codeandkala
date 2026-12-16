@@ -66,7 +66,7 @@ export function HeroMockup() {
                   Brand Suite
                 </p>
                 <p className="font-serif text-lg text-[#242424] mt-0.5">
-                  Kala &amp; Code
+                  कला &amp; Code
                 </p>
                 <div className="mt-3 flex justify-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-[#F7F3ED] border border-[#242424]/15" />

@@ -1,8 +1,8 @@
-# CODE & KALA — Official Full-Stack Website
+# Code & कला — Official Full-Stack Website
 
 **Where Creativity Meets Technology.**
 
-Official full-stack creative digital agency website for **CODE & KALA**, built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Zod**, and a real SQL database (**SQLite via Node's built-in `node:sqlite`** out of the box, plus a production **Supabase PostgreSQL + RLS migration**).
+Official full-stack creative digital agency website for **Code & कला**, built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Zod**, and a real SQL database (**SQLite via Node's built-in `node:sqlite`** out of the box, plus a production **Supabase PostgreSQL + RLS migration**).
 
 ---
 

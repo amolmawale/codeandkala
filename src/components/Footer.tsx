@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { BrandWordmark } from "./BrandWordmark";
 import { NewsletterForm } from "./NewsletterForm";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   const whatsappUrl = `https://wa.me/${settings.whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent(
-    "Hello CODE & KALA! I would love to discuss a digital invitation or website project."
+    "Hello Code & कला! I would love to discuss a digital invitation or website project."
   )}`;
 
   const socials = [
@@ -23,19 +24,20 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3.5">
-              <div className="rounded-xl bg-white p-1.5 shadow-xs shrink-0">
+              <div className="rounded-xl bg-white/95 p-1.5 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo.jpg"
                   alt={`${settings.brand_name} logo`}
-                  className="h-9 w-auto object-contain"
+                  className="h-9 w-auto object-contain mix-blend-multiply"
                 />
               </div>
               <div>
-                <div className="font-serif text-2xl sm:text-3xl tracking-[0.14em] text-white leading-none">
-                  {settings.brand_name}
-                </div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#B9684B] mt-1">
+                <BrandWordmark
+                  name={settings.brand_name}
+                  className="text-[1.55rem] sm:text-[1.85rem] text-white"
+                />
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#B9684B] mt-1">
                   {settings.tagline}
                 </p>
               </div>

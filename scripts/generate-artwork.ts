@@ -106,7 +106,7 @@ const files: Record<string, string> = {
     <rect x="480" y="244" width="180" height="34" rx="8" fill="#E5D4C3"/>
     <!-- Business card mockup -->
     <rect x="165" y="335" width="290" height="150" rx="14" fill="#FFFFFF" stroke="#242424" stroke-opacity="0.12"/>
-    <text x="195" y="382" fill="#242424" font-family="Georgia, serif" font-size="22">CODE &amp; KALA</text>
+    <text x="195" y="382" fill="#242424" font-family="Georgia, 'Noto Sans Devanagari', serif" font-size="22">Code &amp; कला</text>
     <text x="195" y="406" fill="#B9684B" font-family="sans-serif" font-size="10" letter-spacing="2">CREATIVE DIGITAL AGENCY</text>
     <line x1="195" y1="426" x2="310" y2="426" stroke="#242424" stroke-opacity="0.15"/>
     <text x="195" y="452" fill="#242424" fill-opacity="0.55" font-family="sans-serif" font-size="10">hello@codeandkala.com</text>
@@ -307,4 +307,4 @@ for (const [name, svg] of Object.entries(files)) {
   fs.writeFileSync(path.join(outDir, name), svg, "utf8");
 }
 
-console.log(`Generated ${Object.keys(files).length} bespoke CODE & KALA SVG artworks.`);
+console.log(`Generated ${Object.keys(files).length} bespoke Code & कला SVG artworks.`);

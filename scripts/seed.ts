@@ -18,7 +18,7 @@ async function main() {
     settings: Number(settings.rows[0]?.c ?? 0),
   };
 
-  console.log("CODE & KALA database ready:", counts);
+  console.log("Code & कला database ready:", counts);
 }
 
 main().catch((err) => {

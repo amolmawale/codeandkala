@@ -70,7 +70,7 @@ Options:
   --env=<file>        Env file to load (defaults to .env.local or .env)
   --email=<email>     Admin email (defaults to ADMIN_EMAIL from env)
   --password=<pass>   Admin password, min 6 chars (defaults to ADMIN_PASSWORD from env)
-  --name=<name>       Display name (defaults to ADMIN_NAME or "Code & Kala Admin")
+  --name=<name>       Display name (defaults to ADMIN_NAME or "Code & कला Admin")
   --role=owner|admin  Admin role (defaults to "owner")
   --list              List existing admin accounts without modifying anything
   --help, -h          Show this help message`);
@@ -104,7 +104,7 @@ async function main() {
 
   const email = (opts.email ?? process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
   const password = opts.password ?? process.env.ADMIN_PASSWORD ?? "";
-  const name = (opts.name ?? process.env.ADMIN_NAME ?? "Code & Kala Admin").trim();
+  const name = (opts.name ?? process.env.ADMIN_NAME ?? "Code & कला Admin").trim();
   const role = opts.role ?? "owner";
 
   if (!email || !email.includes("@")) {

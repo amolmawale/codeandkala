@@ -1,5 +1,5 @@
 -- ============================================================================
--- CODE & KALA — Supabase / PostgreSQL Schema & Row-Level Security Migration
+-- Code & कला — Supabase / PostgreSQL Schema & Row-Level Security Migration
 -- Run this migration in your Supabase SQL Editor when deploying with Supabase.
 -- ============================================================================
 

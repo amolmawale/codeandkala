@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Sparkles, X } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { BrandWordmark } from "./BrandWordmark";
 import { ThemeToggle } from "./ThemeToggle";
 
 const INVITATION_LINKS = [
@@ -48,10 +49,11 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
             className="ck-logo-light h-9 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-[1.03] transition-transform"
           />
           <div className="leading-tight min-w-0">
-            <div className="font-serif text-lg sm:text-2xl font-semibold tracking-[0.1em] sm:tracking-[0.12em] text-[#242424] truncate">
-              {settings.brand_name}
-            </div>
-            <div className="text-[10px] uppercase tracking-[0.22em] text-[#B9684B] hidden sm:block truncate">
+            <BrandWordmark
+              name={settings.brand_name}
+              className="text-[1.15rem] sm:text-[1.65rem] text-[#242424]"
+            />
+            <div className="text-[10px] uppercase tracking-[0.18em] text-[#B9684B] hidden sm:block truncate mt-0.5">
               {settings.tagline}
             </div>
           </div>

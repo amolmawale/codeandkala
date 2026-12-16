@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Portfolio & Invitation Gallery",
   description:
-    "Browse CODE & KALA's sample digital invitation websites, website design concepts, and brand identity showcases.",
+    "Browse Code & कला's sample digital invitation websites, website design concepts, and brand identity showcases.",
 };
 
 export default async function PortfolioPage({

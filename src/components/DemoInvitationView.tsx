@@ -82,7 +82,7 @@ export function DemoInvitationView({ demo }: { demo: DemoConfig }) {
               className="inline-flex items-center gap-1.5 text-[#F7F3ED]/80 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Back to CODE &amp; KALA
+              Back to studio
             </Link>
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-[#E6A991]">
               <Sparkles className="w-3 h-3" />
@@ -253,7 +253,7 @@ export function DemoInvitationView({ demo }: { demo: DemoConfig }) {
               </p>
               <p className="text-xs">
                 This is a sample RSVP confirmation ({attending}, {guestCount}{" "}
-                guest(s)). In your real CODE &amp; KALA invitation, responses go
+                guest(s)). In your real Code &amp; कला invitation, responses go
                 directly to your private guest list or WhatsApp!
               </p>
             </div>
@@ -307,9 +307,9 @@ export function DemoInvitationView({ demo }: { demo: DemoConfig }) {
         <p className="text-center text-xs text-[#4A4642] mt-8">
           Sample Digital Invitation crafted by{" "}
           <Link href="/" className="font-semibold text-[#B9684B] underline">
-            CODE &amp; KALA
-          </Link>{" "}
-          — Where Creativity Meets Technology.
+            Code &amp; कला
+          </Link>
+          .
         </p>
       </section>
     </div>

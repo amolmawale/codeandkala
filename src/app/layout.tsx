@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Noto_Serif_Devanagari,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { getSiteSettings } from "@/lib/db";
 import { getAppEnv, isLive } from "@/lib/env";
@@ -26,6 +30,13 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const notoDevanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-noto-deva",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   return {
     ...baseMetadata,
@@ -41,17 +52,17 @@ const baseMetadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: {
-    default: "CODE & KALA — Where Creativity Meets Technology.",
-    template: "%s | CODE & KALA",
+    default: "Code & कला — Where Creativity Meets Technology.",
+    template: "%s | Code & कला",
   },
   icons: {
     icon: "/logo.jpg",
     apple: "/logo.jpg",
   },
   description:
-    "CODE & KALA is a creative digital agency crafting bespoke digital invitation websites, modern business & portfolio websites, and refined brand identities.",
+    "Code & कला is a creative digital agency crafting bespoke digital invitation websites, modern business & portfolio websites, and refined brand identities.",
   keywords: [
-    "CODE & KALA",
+    "Code & कला",
     "digital invitation websites",
     "wedding invitation website",
     "birthday digital invitation",
@@ -61,8 +72,8 @@ const baseMetadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "CODE & KALA",
-    title: "CODE & KALA — Where Creativity Meets Technology.",
+    siteName: "Code & कला",
+    title: "Code & कला — Where Creativity Meets Technology.",
     description:
       "Bespoke digital invitation websites, modern website development, and creative brand design.",
   },
@@ -79,7 +90,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${cormorant.variable}`}
+      className={`${plusJakarta.variable} ${cormorant.variable} ${notoDevanagari.variable}`}
     >
       <head>
         <script

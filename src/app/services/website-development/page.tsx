@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Website Development",
   description:
-    "Custom Business Websites, Portfolio Websites, Landing Pages, and Personal Websites designed and engineered by CODE & KALA.",
+    "Custom Business Websites, Portfolio Websites, Landing Pages, and Personal Websites designed and engineered by Code & कला.",
 };
 
 const WEB_OFFERINGS = [
@@ -110,7 +110,7 @@ export default async function WebsiteDevelopmentPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/artwork/service-web.svg"
-                alt="CODE & KALA Website Development Mockup"
+                alt="Code & कला Website Development Mockup"
                 className="w-full rounded-2xl"
               />
             </div>

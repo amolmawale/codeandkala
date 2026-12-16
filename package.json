@@ -2,7 +2,7 @@
   "name": "code-and-kala",
   "version": "1.0.0",
   "private": true,
-  "description": "Official full-stack website for CODE & KALA — Where Creativity Meets Technology.",
+  "description": "Official full-stack website for Code & कला — Where Creativity Meets Technology.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

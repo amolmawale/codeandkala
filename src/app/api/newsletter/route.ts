@@ -30,8 +30,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         message: alreadySubscribed
-          ? "You're already on the CODE & KALA journal list!"
-          : "Welcome to CODE & KALA! You've been subscribed to design notes & seasonal launches.",
+          ? "You're already on the Code & कला journal list!"
+          : "Welcome to Code & कला! You've been subscribed to design notes & seasonal launches.",
       },
       { status: 201 }
     );

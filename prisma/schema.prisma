@@ -1,5 +1,5 @@
 // ============================================================================
-// CODE & KALA — Prisma schema
+// Code & कला — Prisma schema
 //
 // This schema mirrors the tables created by src/lib/db.ts (initSchema) so
 // Prisma can read and write the existing SQLite database without changes.

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover the story and creative philosophy behind CODE & KALA — Where Creativity Meets Technology.",
+    "Discover the story and creative philosophy behind Code & कला — Where Creativity Meets Technology.",
 };
 
 const VALUES = [
@@ -44,7 +44,7 @@ export default async function AboutPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#B9684B]/25 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            About CODE &amp; KALA
+            About Code &amp; कला
           </div>
           <h1 className="font-serif text-5xl sm:text-6xl text-[#242424] font-medium leading-tight">
             {settings.about_headline}
@@ -60,20 +60,20 @@ export default async function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-xs uppercase tracking-[0.24em] text-[#B9684B] font-semibold">
-              Why &ldquo;CODE &amp; KALA&rdquo;?
+              Why &ldquo;Code &amp; कला&rdquo;?
             </p>
             <h2 className="font-serif text-4xl text-[#242424] font-medium">
               Two worlds that belong together.
             </h2>
             <p className="text-[#4A4642] leading-relaxed">
-              In Hindi and Sanskrit, <strong>Kala</strong> means art, craft, and
-              creative expression. <strong>Code</strong> represents structure,
+              In Hindi and Sanskrit, <strong>कला (Kala)</strong> means art, craft,
+              and creative expression. <strong>Code</strong> represents structure,
               interactivity, and modern web engineering. Too often, websites
               feel sterile and technical, while creative invitations remain
               static images that lose their magic on phones.
             </p>
             <p className="text-[#4A4642] leading-relaxed">
-              We founded CODE &amp; KALA to bridge that gap—bringing together
+              We founded Code &amp; कला to bridge that gap—bringing together
               illustrative storytelling, warm typography, and responsive web
               development so individuals, celebrations, and businesses get
               digital experiences that feel genuinely unforgettable.

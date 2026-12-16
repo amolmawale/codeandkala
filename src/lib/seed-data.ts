@@ -1,7 +1,7 @@
 import type { SiteSettings } from "./types";
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  brand_name: "CODE & KALA",
+  brand_name: "Code & कला",
   tagline: "Where Creativity Meets Technology.",
   hero_headline: "Turning Your Ideas Into Digital Experiences.",
   hero_subheadline:
@@ -10,7 +10,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   about_headline:
     "Where soulful artistry meets modern engineering for moments and brands that matter.",
   about_body:
-    "CODE & KALA is a creative digital agency born from the union of Code (clean, responsive technology) and Kala (timeless artistic craft). We partner with families, hosts, founders, and growing businesses to design meaningful digital invitations, bespoke websites, and memorable brand identities.",
+    "Code & कला is a creative digital agency born from the union of Code (clean, responsive technology) and कला (timeless artistic craft). We partner with families, hosts, founders, and growing businesses to design meaningful digital invitations, bespoke websites, and memorable brand identities.",
   announcement_banner:
     "Now accepting bookings for bespoke Wedding & Celebration Digital Invitations and Brand Websites.",
   contact_email: "codeandkala@gmail.com",
@@ -196,7 +196,7 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     short_description:
       "Complete interactive digital wedding invitation website with live countdown, ceremony schedule, venue map, and mobile-first experience.",
     description:
-      "A live interactive wedding invitation website sample crafted by CODE & KALA. Explore the full live experience including event details, smooth animations, and effortless WhatsApp sharing.",
+      "A live interactive wedding invitation website sample crafted by Code & कला. Explore the full live experience including event details, smooth animations, and effortless WhatsApp sharing.",
     image_url: "/artwork/demo-royal-wedding.svg",
     demo_url: "https://weddinginvitationdemo1.vercel.app/",
     is_sample: true,
@@ -215,7 +215,7 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     short_description:
       "Joyful 5-year baby birthday digital invitation website with playful theme, party schedule, countdown, and easy guest sharing.",
     description:
-      "A live interactive 5th birthday invitation website sample crafted by CODE & KALA. Designed for mobile viewing and effortless WhatsApp sharing with family and friends.",
+      "A live interactive 5th birthday invitation website sample crafted by Code & कला. Designed for mobile viewing and effortless WhatsApp sharing with family and friends.",
     image_url: "/artwork/demo-first-birthday.svg",
     demo_url: "https://birthdayinvitation5yearsdemo1.vercel.app/",
     is_sample: true,
@@ -495,7 +495,7 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     short_description:
       "Complete logo suite, packaging typography, colour palette, and social media templates concept.",
     description:
-      "A sample brand identity system demonstrating CODE & KALA's approach to logo design, custom monogram marks, tactile stationery, and cohesive digital brand guidelines.",
+      "A sample brand identity system demonstrating Code & कला's approach to logo design, custom monogram marks, tactile stationery, and cohesive digital brand guidelines.",
     image_url: "/artwork/portfolio-brand-kesar.svg",
     demo_url: null,
     is_sample: true,

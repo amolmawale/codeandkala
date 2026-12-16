@@ -12,7 +12,31 @@
   --color-white: #FFFFFF;
 
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, "Noto Serif Devanagari", serif;
+  --font-deva: var(--font-noto-deva), "Noto Serif Devanagari", Georgia, serif;
+}
+
+.font-deva {
+  font-family: var(--font-deva);
+}
+
+/* Bilingual brand wordmark: keep Latin + Devanagari optically balanced */
+.ck-brand {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.ck-brand-latin {
+  letter-spacing: 0.06em;
+}
+
+.ck-brand-deva {
+  font-size: 0.9em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transform: translateY(0.02em);
 }
 
 html {

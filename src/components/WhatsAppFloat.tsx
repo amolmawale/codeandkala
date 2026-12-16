@@ -6,7 +6,7 @@ export function WhatsAppFloat({ settings }: { settings: SiteSettings }) {
   if (!cleanNum) return null;
 
   const href = `https://wa.me/${cleanNum}?text=${encodeURIComponent(
-    "Hi CODE & KALA! I'm interested in creating a digital invitation or website."
+    "Hi Code & कला! I'm interested in creating a digital invitation or website."
   )}`;
 
   return (
@@ -14,7 +14,7 @@ export function WhatsAppFloat({ settings }: { settings: SiteSettings }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with CODE & KALA on WhatsApp"
+      aria-label="Chat with Code & कला on WhatsApp"
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#242424] text-white pl-4 pr-5 py-3 shadow-lg border border-[#B9684B]/40 hover:bg-[#B9684B] transition-all hover:-translate-y-0.5"
     >
       <MessageCircle className="w-5 h-5 text-[#F7F3ED]" />

@@ -14,8 +14,8 @@ export default function NotFound() {
         </h1>
         <p className="text-[#4A4642] leading-relaxed mb-8">
           The page you are looking for may have moved or does not exist. Explore
-          our bespoke digital invitations, services, or return to the CODE &amp;
-          KALA homepage.
+          our bespoke digital invitations, services, or return to the Code &amp;
+          कला homepage.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link

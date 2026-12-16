@@ -17,6 +17,7 @@ import {
   getSiteSettings,
   getTestimonials,
 } from "@/lib/db";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { HeroMockup } from "@/components/HeroMockup";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PortfolioCard } from "@/components/PortfolioCard";
@@ -53,9 +54,10 @@ export default async function HomePage() {
               </div>
 
               <div>
-                <p className="font-serif text-lg sm:text-xl tracking-[0.22em] text-[#242424] font-semibold">
-                  {settings.brand_name}
-                </p>
+                <BrandWordmark
+                  name={settings.brand_name}
+                  className="text-xl sm:text-2xl text-[#242424]"
+                />
                 <p className="font-serif italic text-base sm:text-lg text-[#B9684B] mt-0.5">
                   {settings.tagline}
                 </p>
@@ -141,7 +143,8 @@ export default async function HomePage() {
                   </div>
                   <div className="rounded-2xl bg-white p-5 border border-[#242424]/8">
                     <div className="font-serif text-2xl text-[#242424]">
-                      Kala <span className="text-[#B9684B]">· Artistry</span>
+                      <span className="font-deva font-medium">कला</span>{" "}
+                      <span className="text-[#B9684B]">· Artistry</span>
                     </div>
                     <p className="text-sm text-[#4A4642] mt-1.5 leading-relaxed">
                       Warmth, cultural storytelling, refined typography, and
@@ -155,7 +158,7 @@ export default async function HomePage() {
 
             <div className="lg:col-span-7 space-y-5">
               <p className="text-xs uppercase tracking-[0.24em] text-[#B9684B] font-semibold">
-                About CODE &amp; KALA
+                About Code &amp; कला
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#242424] font-medium leading-tight">
                 {settings.about_headline}
@@ -361,7 +364,7 @@ export default async function HomePage() {
               </h2>
               <p className="text-[#4A4642] mt-3 leading-relaxed">
                 Preview interactive sample invitation websites, modern web
-                concepts, and brand systems crafted by CODE &amp; KALA. Every
+                concepts, and brand systems crafted by Code &amp; कला. Every
                 demonstration design is clearly labelled as a sample and can be
                 fully personalised for you.
               </p>
@@ -447,7 +450,7 @@ export default async function HomePage() {
               Have a Celebration or Brand Idea in Mind?
             </h2>
             <p className="text-[#F7F3ED]/80 text-base sm:text-lg leading-relaxed">
-              Share your vision with CODE &amp; KALA. We&apos;ll help you choose
+              Share your vision with Code &amp; कला. We&apos;ll help you choose
               the right digital invitation style, website architecture, or brand
               direction.
             </p>

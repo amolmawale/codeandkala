@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms of service governing creative digital invitations, website development, and branding projects with CODE & KALA.",
+    "Terms of service governing creative digital invitations, website development, and branding projects with Code & कला.",
 };
 
 export default async function TermsPage() {

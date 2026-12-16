@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Loader2, Lock, Sparkles } from "lucide-react";
+import { BrandWordmark } from "@/components/BrandWordmark";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -46,19 +47,23 @@ export default function AdminLoginPage() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A4642] hover:text-[#B9684B] mb-4"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Back to CODE &amp; KALA Website
+            Back to website
           </Link>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo.jpg"
-            alt="CODE & KALA logo"
+            alt="Code & कला logo"
             className="ck-logo-light h-14 w-auto object-contain mx-auto mix-blend-multiply"
           />
-          <h1 className="font-serif text-4xl text-[#242424] font-medium">
+          <BrandWordmark
+            name="Code & कला"
+            className="justify-center text-2xl text-[#242424] mt-3"
+          />
+          <h1 className="font-serif text-3xl text-[#242424] font-medium mt-2">
             Admin Portal
           </h1>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
-            CODE &amp; KALA Studio Management
+          <p className="text-xs uppercase tracking-[0.18em] text-[#B9684B] font-semibold">
+            Studio Management
           </p>
         </div>
 

@@ -21,6 +21,7 @@ import {
   Settings,
   Trash2,
 } from "lucide-react";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type {
   EnquiryItem,
@@ -524,13 +525,19 @@ export function AdminDashboardClient({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.jpg"
-                alt="CODE & KALA logo"
+                alt="Code & कला logo"
                 className="h-7 w-auto object-contain"
               />
             </div>
             <div className="min-w-0">
-              <div className="font-serif text-base sm:text-lg tracking-wider leading-none truncate">
-                CODE &amp; KALA Admin
+              <div className="flex items-baseline gap-1.5 truncate">
+                <BrandWordmark
+                  name="Code & कला"
+                  className="text-base sm:text-lg text-white"
+                />
+                <span className="text-xs text-[#F7F3ED]/55 font-medium">
+                  Admin
+                </span>
               </div>
               <div className="text-[11px] text-[#F7F3ED]/60 truncate">
                 {admin.name} · {admin.email}
@@ -695,7 +702,7 @@ export function AdminDashboardClient({
                             /\D/g,
                             ""
                           )}?text=${encodeURIComponent(
-                            `Hello ${enq.full_name}, thank you for contacting CODE & KALA regarding ${enq.service_required}!`
+                            `Hello ${enq.full_name}, thank you for contacting Code & कला regarding ${enq.service_required}!`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -1390,7 +1397,7 @@ export function AdminDashboardClient({
             >
               <h2 className="font-serif text-2xl">Add Genuine Client Feedback</h2>
               <p className="text-xs text-[#4A4642] bg-[#F7F3ED] rounded-xl p-3">
-                CODE &amp; KALA only displays verified, genuine client feedback.
+                Code &amp; कला only displays verified, genuine client feedback.
                 The homepage testimonials section stays hidden until you publish
                 a real review here.
               </p>
@@ -1493,7 +1500,7 @@ export function AdminDashboardClient({
                   Website Content, Banners &amp; Contact Details
                 </h2>
                 <p className="text-xs text-[#4A4642] mt-1">
-                  Updates apply immediately across the live CODE &amp; KALA
+                  Updates apply immediately across the live Code &amp; कला
                   website.
                 </p>
               </div>
