@@ -9,6 +9,12 @@ import {
 } from "@/lib/db";
 import { PortfolioExplorer } from "@/components/PortfolioExplorer";
 import { HowItWorks } from "@/components/HowItWorks";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +26,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const category = await getInvitationCategoryBySlug(slug);
   if (!category) {
-    return { title: "Invitation Category Not Found" };
+    return buildPageMetadata({
+      title: "Invitation Category Not Found",
+      description: "The requested digital invitation category was not found.",
+      path: `/digital-invitations/${slug}`,
+      noIndex: true,
+    });
   }
-  return {
+  return buildPageMetadata({
     title: category.name,
-    description: category.short_description,
-  };
+    description: `${category.short_description} Customisable themes: ${category.subcategories.slice(0, 5).join(", ")}.`,
+    path: `/digital-invitations/${category.slug}`,
+    keywords: [
+      category.name,
+      `${category.name} website`,
+      ...category.subcategories,
+      "Code & कला",
+      "Code & Kala",
+    ],
+    image: category.image_url,
+  });
 }
 
 export default async function InvitationCategoryPage({
@@ -51,6 +71,21 @@ export default async function InvitationCategoryPage({
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Digital Invitations", path: "/digital-invitations" },
+          { name: category.name, path: `/digital-invitations/${category.slug}` },
+        ])}
+      />
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: `${category.name} Websites`,
+          description: category.description,
+          path: `/digital-invitations/${category.slug}`,
+          serviceTypes: category.subcategories,
+        })}
+      />
       {/* Category Hero */}
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-14 lg:py-22">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

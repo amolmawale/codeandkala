@@ -11,16 +11,30 @@ import {
   User,
 } from "lucide-react";
 import { getPortfolioItems } from "@/lib/db";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { PortfolioCard } from "@/components/PortfolioCard";
 import { HowItWorks } from "@/components/HowItWorks";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Website Development",
   description:
-    "Custom Business Websites, Portfolio Websites, Landing Pages, and Personal Websites designed and engineered by Code & कला.",
-};
+    "Custom Business Websites, Portfolio Websites, Landing Pages, and Personal Websites designed and engineered with SEO foundations by Code & कला.",
+  path: "/services/website-development",
+  keywords: [
+    "custom business website India",
+    "portfolio website development",
+    "landing page design",
+    "SEO friendly website development",
+    "Code & Kala web development",
+  ],
+});
 
 const WEB_OFFERINGS = [
   {
@@ -74,6 +88,25 @@ export default async function WebsiteDevelopmentPage() {
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          {
+            name: "Website Development",
+            path: "/services/website-development",
+          },
+        ])}
+      />
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: "Custom Website Development",
+          description:
+            "Fast, responsive, SEO-ready business websites, portfolio websites, landing pages, and personal websites built by Code & कला.",
+          path: "/services/website-development",
+          serviceTypes: WEB_OFFERINGS.map((w) => w.title),
+        })}
+      />
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">

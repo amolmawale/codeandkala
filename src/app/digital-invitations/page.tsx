@@ -10,16 +10,56 @@ import {
   Users,
 } from "lucide-react";
 import { getInvitationCategories, getPortfolioItems } from "@/lib/db";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { PortfolioExplorer } from "@/components/PortfolioExplorer";
 import { HowItWorks } from "@/components/HowItWorks";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Digital Invitations",
   description:
-    "Explore bespoke digital invitation websites for Weddings, Birthdays, Engagements, Anniversaries, and Special Occasions crafted by Code & कला.",
-};
+    "Bespoke interactive digital invitation websites for Weddings, Birthdays, Engagements, Anniversaries, and Special Occasions with live countdowns, RSVP, and maps.",
+  path: "/digital-invitations",
+  keywords: [
+    "digital wedding invitation website",
+    "online invitation website India",
+    "WhatsApp wedding invite link",
+    "birthday digital invitation website",
+    "engagement invitation website",
+    "anniversary invitation website",
+  ],
+});
+
+const INVITATION_FAQS = [
+  {
+    question: "How does a digital invitation website work compared to a PDF?",
+    answer:
+      "Instead of sending a static PDF or heavy video file, you share one personalised link on WhatsApp or social media. Guests see your story, live countdown, multi-event schedule, Google Maps venue directions, and an interactive RSVP form formatted cleanly for every mobile screen.",
+  },
+  {
+    question:
+      "Can we customise colours, regional languages, and event schedules?",
+    answer:
+      "Yes. Every design can be tailored with your names, family blessings, regional wording or Devanagari accents, custom colour palette, ceremony timings, dress codes, and photo gallery.",
+  },
+  {
+    question: "How long does it take to launch our invitation website?",
+    answer:
+      "Most personalised digital invitation websites are designed, customised, and ready to share within a few days after you share your event details and photos.",
+  },
+  {
+    question: "Do guests need to install an app to open the invitation?",
+    answer:
+      "No app is needed. Your digital invitation opens directly in any mobile or desktop browser with a rich preview card when shared on WhatsApp.",
+  },
+];
 
 const INVITE_FEATURES = [
   {
@@ -52,6 +92,22 @@ export default async function DigitalInvitationsPage() {
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Digital Invitations", path: "/digital-invitations" },
+        ])}
+      />
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: "Bespoke Digital Invitation Websites",
+          description:
+            "Interactive, WhatsApp-shareable digital invitation websites for weddings, birthdays, engagements, anniversaries, and special occasions.",
+          path: "/digital-invitations",
+          serviceTypes: categories.map((c) => c.name),
+        })}
+      />
+      <JsonLd data={buildFaqJsonLd(INVITATION_FAQS)} />
       {/* Flagship Hero */}
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -217,6 +273,35 @@ export default async function DigitalInvitationsPage() {
       </section>
 
       <HowItWorks />
+
+      {/* Frequently Asked Questions */}
+      <section className="py-20 bg-[#F7F3ED] border-t border-[#242424]/8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B9684B] font-semibold mb-2">
+              Good to Know
+            </p>
+            <h2 className="font-serif text-4xl text-[#242424] font-medium">
+              Digital Invitation FAQs
+            </h2>
+          </div>
+          <div className="space-y-4">
+            {INVITATION_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl bg-white border border-[#242424]/10 p-6"
+              >
+                <h3 className="font-serif text-2xl text-[#242424] font-medium">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-[#4A4642] leading-relaxed mt-2">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

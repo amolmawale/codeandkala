@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/db";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms of service governing creative digital invitations, website development, and branding projects with Code & कला.",
-};
+    "Terms of service governing creative digital invitations, website development, and branding projects with Code & कला (Code & Kala).",
+  path: "/terms-and-conditions",
+});
 
 export default async function TermsPage() {
   const settings = await getSiteSettings();

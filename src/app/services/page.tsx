@@ -2,21 +2,49 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { getServices } from "@/lib/db";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { HowItWorks } from "@/components/HowItWorks";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
-    "Explore Code & कला's creative digital services: Website Development, Digital Invitation Websites, and Graphic Design & Branding.",
-};
+    "Explore Code & कला (Code & Kala) services: custom Website Development, bespoke Digital Invitation Websites, and Graphic Design & Branding.",
+  path: "/services",
+  keywords: [
+    "website development services",
+    "digital invitation website service",
+    "graphic design and branding India",
+    "Code & Kala services",
+  ],
+});
 
 export default async function ServicesPage() {
   const services = await getServices(false);
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: "Code & कला Creative Digital Services",
+          description:
+            "Custom website development, interactive digital invitation websites, and brand identity design.",
+          path: "/services",
+          serviceTypes: services.map((s) => s.title),
+        })}
+      />
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#B9684B]/25 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">

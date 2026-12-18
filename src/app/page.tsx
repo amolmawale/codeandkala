@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,12 +18,31 @@ import {
   getSiteSettings,
   getTestimonials,
 } from "@/lib/db";
+import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { BrandWordmark } from "@/components/BrandWordmark";
 import { HeroMockup } from "@/components/HeroMockup";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PortfolioCard } from "@/components/PortfolioCard";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Home",
+  absoluteTitle:
+    "Code & कला (Code & Kala) — Digital Invitations & Website Development",
+  description:
+    "Code & कला (Code & Kala) designs bespoke digital wedding & celebration invitation websites, custom business websites, and brand identities across India & worldwide.",
+  path: "/",
+  keywords: [
+    "Code & Kala",
+    "Code & कला",
+    "digital wedding invitation website",
+    "online invitation website India",
+    "custom website development",
+    "brand identity design",
+  ],
+});
 
 function ServiceIcon({ name }: { name: string }) {
   if (name === "Code2") return <Code2 className="w-5 h-5" />;
@@ -43,6 +63,18 @@ export default async function HomePage() {
 
   return (
     <div>
+      <JsonLd
+        data={buildServiceJsonLd({
+          name: "Digital Invitation Websites & Custom Web Development",
+          description:
+            "Bespoke digital wedding, birthday, engagement, and anniversary invitation websites, custom business websites, and brand identity design by Code & कला.",
+          path: "/",
+          serviceTypes: [
+            ...services.map((s) => s.title),
+            ...categories.map((c) => c.name),
+          ],
+        })}
+      />
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-[#F7F3ED] bg-kala-pattern pt-12 pb-20 lg:pt-20 lg:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

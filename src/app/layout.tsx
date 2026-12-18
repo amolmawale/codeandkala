@@ -7,6 +7,13 @@ import {
 import "./globals.css";
 import { getSiteSettings } from "@/lib/db";
 import { getAppEnv, isLive } from "@/lib/env";
+import {
+  buildOrganizationJsonLd,
+  DEFAULT_OG_IMAGE,
+  getSiteUrl,
+  SITE_NAME,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteChrome } from "@/components/SiteChrome";
 
 export const viewport: Viewport = {
@@ -48,11 +55,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const baseMetadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-  ),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Code & कला — Where Creativity Meets Technology.",
+    default: "Code & कला (Code & Kala) — Digital Invitations & Website Development",
     template: "%s | Code & कला",
   },
   icons: {
@@ -60,22 +65,46 @@ const baseMetadata: Metadata = {
     apple: "/logo.jpg",
   },
   description:
-    "Code & कला is a creative digital agency crafting bespoke digital invitation websites, modern business & portfolio websites, and refined brand identities.",
+    "Code & कला (Code & Kala) is a creative digital agency in India crafting bespoke digital invitation websites, modern business & portfolio websites, and brand identities.",
   keywords: [
     "Code & कला",
+    "Code & Kala",
+    "Code and Kala",
     "digital invitation websites",
     "wedding invitation website",
     "birthday digital invitation",
+    "engagement digital invitation",
     "website development India",
-    "creative digital agency",
+    "creative digital agency Mumbai",
     "brand identity design",
   ],
+  authors: [{ name: SITE_NAME, url: getSiteUrl() }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Creative Digital Agency",
   openGraph: {
     type: "website",
-    siteName: "Code & कला",
-    title: "Code & कला — Where Creativity Meets Technology.",
+    locale: "en_IN",
+    siteName: SITE_NAME,
+    url: "/",
+    title: "Code & कला (Code & Kala) — Where Creativity Meets Technology.",
     description:
-      "Bespoke digital invitation websites, modern website development, and creative brand design.",
+      "Bespoke digital invitation websites, custom website development, and creative brand design for celebrations and businesses.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Code & Kala — Where Creativity Meets Technology.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Code & कला (Code & Kala) — Where Creativity Meets Technology.",
+    description:
+      "Bespoke digital invitation websites, custom website development, and creative brand design.",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -100,6 +129,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[#F7F3ED] text-[#242424] antialiased selection:bg-[#B9684B]/20 selection:text-[#242424]">
+        <JsonLd data={buildOrganizationJsonLd(settings)} />
         <SiteChrome settings={settings} appEnv={getAppEnv()}>
           {children}
         </SiteChrome>

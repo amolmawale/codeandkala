@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/db";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Code & कला collects, uses, and protects your personal and project information.",
-};
+    "How Code & कला (Code & Kala) collects, uses, and protects your personal and project information.",
+  path: "/privacy-policy",
+});
 
 export default async function PrivacyPolicyPage() {
   const settings = await getSiteSettings();

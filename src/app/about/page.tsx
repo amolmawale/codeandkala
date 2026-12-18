@@ -2,14 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Code2, Compass, HeartHandshake, Palette, Sparkles } from "lucide-react";
 import { getSiteSettings } from "@/lib/db";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Discover the story and creative philosophy behind Code & कला — Where Creativity Meets Technology.",
-};
+    "Discover the story and creative philosophy behind Code & कला (Code & Kala) — uniting clean web technology and Indian artistic craft.",
+  path: "/about",
+  keywords: [
+    "about Code & Kala",
+    "Code & कला agency",
+    "creative digital agency India",
+    "digital invitation studio Mumbai",
+  ],
+});
 
 const VALUES = [
   {
@@ -39,6 +48,12 @@ export default async function AboutPage() {
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       {/* Header */}
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">

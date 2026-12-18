@@ -4,14 +4,23 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { getPortfolioItems } from "@/lib/db";
 import type { PortfolioType } from "@/lib/types";
 import { PortfolioExplorer } from "@/components/PortfolioExplorer";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Portfolio & Invitation Gallery",
   description:
-    "Browse Code & कला's sample digital invitation websites, website design concepts, and brand identity showcases.",
-};
+    "Browse Code & कला (Code & Kala) sample digital invitation websites, custom website concepts, and brand identity showcases.",
+  path: "/portfolio",
+  keywords: [
+    "digital invitation samples",
+    "wedding website portfolio",
+    "website design showcase India",
+    "Code & Kala portfolio",
+  ],
+});
 
 export default async function PortfolioPage({
   searchParams,
@@ -28,6 +37,12 @@ export default async function PortfolioPage({
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Portfolio & Gallery", path: "/portfolio" },
+        ])}
+      />
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-16 lg:py-22">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#B9684B]/25 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">

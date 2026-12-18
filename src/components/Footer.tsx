@@ -214,6 +214,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </Link>
             <Link
               href="/admin/login"
+              rel="nofollow"
               className="hover:text-[#B9684B] transition-colors"
             >
               Admin Portal

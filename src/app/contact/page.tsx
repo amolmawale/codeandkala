@@ -2,14 +2,22 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { getSiteSettings } from "@/lib/db";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us",
   description:
-    "Start your digital invitation, website development, or branding project with Code & कला.",
-};
+    "Start your digital invitation website, custom website development, or brand identity project with Code & कला (Code & Kala). Fast WhatsApp and email response.",
+  path: "/contact",
+  keywords: [
+    "contact Code & Kala",
+    "order digital wedding invitation",
+    "website development enquiry India",
+  ],
+});
 
 export default async function ContactPage({
   searchParams,
@@ -28,6 +36,12 @@ export default async function ContactPage({
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ])}
+      />
       <section className="bg-[#F7F3ED] bg-kala-pattern border-b border-[#242424]/8 py-14 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#B9684B]/25 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
