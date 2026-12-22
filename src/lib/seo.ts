@@ -105,7 +105,6 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
     settings.instagram_url,
     settings.behance_url,
     settings.pinterest_url,
-    settings.linkedin_url,
     settings.youtube_url,
   ]
     .map((u) => u.trim())
@@ -125,7 +124,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
         url: siteUrl,
         logo: {
           "@type": "ImageObject",
-          url: absoluteUrl("/logo.jpg"),
+          url: absoluteUrl("/logo.png"),
         },
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:

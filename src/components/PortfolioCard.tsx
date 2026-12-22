@@ -24,6 +24,8 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
           <img
             src={item.image_url}
             alt={`${item.title} — ${item.category_label}`}
+            width={800}
+            height={550}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
             loading="lazy"
           />
@@ -49,22 +51,10 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
 
       {/* Content */}
       <div className="flex-1 flex flex-col p-6">
-        <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="mb-2">
           <span className="text-[11px] uppercase tracking-[0.18em] text-[#B9684B] font-semibold">
             {item.category_label}
           </span>
-          {item.palette.length > 0 && (
-            <div className="flex items-center gap-1" aria-label="Colour palette">
-              {item.palette.slice(0, 4).map((hex, i) => (
-                <span
-                  key={`${hex}-${i}`}
-                  className="w-3.5 h-3.5 rounded-full border border-[#242424]/15"
-                  style={{ backgroundColor: hex }}
-                  title={hex}
-                />
-              ))}
-            </div>
-          )}
         </div>
 
         <h3 className="font-serif text-2xl text-[#242424] font-medium group-hover:text-[#B9684B] transition-colors">

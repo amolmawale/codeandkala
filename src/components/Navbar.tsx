@@ -44,9 +44,11 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
         <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo.jpg"
+            src="/logo.png"
             alt={`${settings.brand_name} logo`}
-            className="ck-logo-light h-9 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-[1.03] transition-transform"
+            width={512}
+            height={313}
+            className="ck-logo-light h-9 sm:h-11 w-auto object-contain shrink-0 group-hover:scale-[1.03] transition-transform"
           />
           <div className="leading-tight min-w-0">
             <BrandWordmark

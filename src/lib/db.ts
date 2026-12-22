@@ -8,6 +8,7 @@ import {
   INITIAL_CATEGORIES,
   INITIAL_PORTFOLIO_ITEMS,
   INITIAL_SERVICES,
+  UNDEPLOYED_SAMPLE_SLUGS,
 } from "./seed-data";
 import type {
   AdminUser,
@@ -156,6 +157,54 @@ async function initSchema(db: Client, remote: boolean) {
   }
 }
 
+async function insertSeedPortfolioItem(
+  db: Client,
+  item: (typeof INITIAL_PORTFOLIO_ITEMS)[number]
+) {
+  await db.execute({
+    sql: `INSERT INTO portfolio_items (slug, title, type, category_slug, category_label, subcategory, short_description, description, image_url, demo_url, is_sample, is_featured, tags_json, palette_json, sort_order)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    args: [
+      item.slug,
+      item.title,
+      item.type,
+      item.category_slug,
+      item.category_label,
+      item.subcategory,
+      item.short_description,
+      item.description,
+      item.image_url,
+      item.demo_url,
+      item.is_sample ? 1 : 0,
+      item.is_featured ? 1 : 0,
+      JSON.stringify(item.tags),
+      JSON.stringify(item.palette),
+      item.sort_order,
+    ],
+  });
+}
+
+async function removeUndeployedSamplePortfolio(db: Client) {
+  const placeholders = UNDEPLOYED_SAMPLE_SLUGS.map(() => "?").join(", ");
+  await db.execute({
+    sql: `DELETE FROM portfolio_items
+          WHERE slug IN (${placeholders})
+             OR demo_url LIKE '/demo/%'`,
+    args: [...UNDEPLOYED_SAMPLE_SLUGS],
+  });
+
+  for (const item of INITIAL_PORTFOLIO_ITEMS) {
+    const existing = await getCount(
+      db,
+      "SELECT COUNT(*) as count FROM portfolio_items WHERE slug = ?",
+      [item.slug]
+    );
+    if (existing === 0) {
+      await insertSeedPortfolioItem(db, item);
+    }
+  }
+}
+
 async function getCount(db: Client, sql: string, args: InValue[] = []): Promise<number> {
   const res = await db.execute({ sql, args });
   const first = res.rows[0] as Record<string, unknown> | undefined;
@@ -207,13 +256,13 @@ export async function seedDatabaseIfEmpty(db: Client) {
     }
   }
 
-  const catCount = await getCount(
-    db,
-    "SELECT COUNT(*) as count FROM invitation_categories"
-  );
-
-  if (catCount === 0) {
-    for (const c of INITIAL_CATEGORIES) {
+  for (const c of INITIAL_CATEGORIES) {
+    const existing = await getCount(
+      db,
+      "SELECT COUNT(*) as count FROM invitation_categories WHERE slug = ?",
+      [c.slug]
+    );
+    if (existing === 0) {
       await db.execute({
         sql: `INSERT INTO invitation_categories (slug, name, short_description, description, subcategories_json, image_url, accent_color, sort_order, is_featured)
               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -239,29 +288,11 @@ export async function seedDatabaseIfEmpty(db: Client) {
 
   if (portfolioCount === 0) {
     for (const item of INITIAL_PORTFOLIO_ITEMS) {
-      await db.execute({
-        sql: `INSERT INTO portfolio_items (slug, title, type, category_slug, category_label, subcategory, short_description, description, image_url, demo_url, is_sample, is_featured, tags_json, palette_json, sort_order)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        args: [
-          item.slug,
-          item.title,
-          item.type,
-          item.category_slug,
-          item.category_label,
-          item.subcategory,
-          item.short_description,
-          item.description,
-          item.image_url,
-          item.demo_url,
-          item.is_sample ? 1 : 0,
-          item.is_featured ? 1 : 0,
-          JSON.stringify(item.tags),
-          JSON.stringify(item.palette),
-          item.sort_order,
-        ],
-      });
+      await insertSeedPortfolioItem(db, item);
     }
   }
+
+  await removeUndeployedSamplePortfolio(db);
 
   const settingsCount = await getCount(
     db,
@@ -275,6 +306,51 @@ export async function seedDatabaseIfEmpty(db: Client) {
         args: [k, String(v)],
       });
     }
+  }
+
+  await syncPublicSocialLinks(db);
+}
+
+// Replace the old placeholder social URLs. Any other saved value is kept.
+async function syncPublicSocialLinks(db: Client) {
+  const replacements: Array<[keyof SiteSettings, string[], string]> = [
+    [
+      "behance_url",
+      ["https://behance.net/codeandkala", "https://www.behance.net/codeandkala/"],
+      DEFAULT_SITE_SETTINGS.behance_url,
+    ],
+    [
+      "pinterest_url",
+      [
+        "https://pinterest.com/codeandkala",
+        "https://www.pinterest.com/codeandkala",
+        "https://pin.it/6kbAdTmtE",
+      ],
+      DEFAULT_SITE_SETTINGS.pinterest_url,
+    ],
+    [
+      "linkedin_url",
+      [
+        "https://linkedin.com/company/codeandkala",
+        "https://www.linkedin.com/company/codeandkala",
+      ],
+      "",
+    ],
+  ];
+
+  for (const [key, previous, next] of replacements) {
+    const res = await db.execute({
+      sql: "SELECT value FROM site_settings WHERE key = ?",
+      args: [key],
+    });
+    const current = String(res.rows[0]?.value ?? "").trim();
+    if (current === next || !previous.includes(current)) continue;
+    await db.execute({
+      sql: `INSERT INTO site_settings (key, value, updated_at)
+            VALUES (?, ?, datetime('now'))
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`,
+      args: [key, next],
+    });
   }
 }
 

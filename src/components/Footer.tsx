@@ -13,7 +13,6 @@ export function Footer({ settings }: { settings: SiteSettings }) {
     { label: "Instagram", href: settings.instagram_url },
     { label: "Behance", href: settings.behance_url },
     { label: "Pinterest", href: settings.pinterest_url },
-    { label: "LinkedIn", href: settings.linkedin_url },
     { label: "YouTube", href: settings.youtube_url },
   ].filter((s) => Boolean(s.href && s.href.trim()));
 
@@ -27,9 +26,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               <div className="rounded-xl bg-white/95 p-1.5 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo.jpg"
+                  src="/logo.png"
                   alt={`${settings.brand_name} logo`}
-                  className="h-9 w-auto object-contain mix-blend-multiply"
+                  width={512}
+                  height={313}
+                  className="ck-logo-light h-9 w-auto object-contain"
                 />
               </div>
               <div>

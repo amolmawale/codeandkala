@@ -249,6 +249,8 @@ export default async function HomePage() {
                     <img
                       src={service.image_url}
                       alt={service.title}
+                      width={800}
+                      height={500}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   )}
@@ -334,6 +336,8 @@ export default async function HomePage() {
                     <img
                       src={cat.image_url}
                       alt={cat.name}
+                      width={800}
+                      height={500}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   )}
@@ -397,9 +401,8 @@ export default async function HomePage() {
                 Sample Designs &amp; Live Demos
               </h2>
               <p className="text-[#4A4642] mt-3 leading-relaxed">
-                Preview interactive sample invitation websites, modern web
-                concepts, and brand systems crafted by Code &amp; कला. Every
-                demonstration design is clearly labelled as a sample and can be
+                Open the live invitation websites that are already deployed.
+                Each demonstration design is labelled as a sample and can be
                 fully personalised for you.
               </p>
             </div>

@@ -27,6 +27,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  adjustFontFallback: true,
 });
 
 const cormorant = Cormorant_Garamond({
@@ -35,6 +36,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
+  adjustFontFallback: true,
 });
 
 const notoDevanagari = Noto_Serif_Devanagari({
@@ -42,6 +44,7 @@ const notoDevanagari = Noto_Serif_Devanagari({
   variable: "--font-noto-deva",
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  adjustFontFallback: true,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,8 +64,8 @@ const baseMetadata: Metadata = {
     template: "%s | Code & कला",
   },
   icons: {
-    icon: "/logo.jpg",
-    apple: "/logo.jpg",
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
   description:
     "Code & कला (Code & Kala) is a creative digital agency in India crafting bespoke digital invitation websites, modern business & portfolio websites, and brand identities.",

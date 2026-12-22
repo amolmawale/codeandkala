@@ -173,7 +173,6 @@ html[data-theme="dark"] select {
 
 /* Logo badge visibility in dark mode */
 html[data-theme="dark"] .ck-logo-light {
-  mix-blend-mode: normal !important;
   background-color: #FFFFFF;
   padding: 4px 6px;
   border-radius: 10px;

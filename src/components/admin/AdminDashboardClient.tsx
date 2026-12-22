@@ -490,7 +490,7 @@ export function AdminDashboardClient({
     const res = await fetch("/api/admin/settings", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(settingsForm),
+      body: JSON.stringify({ ...settingsForm, linkedin_url: "" }),
     });
     const json = await res.json();
     if (!res.ok) {
@@ -524,9 +524,11 @@ export function AdminDashboardClient({
             <div className="rounded-lg bg-white p-1 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Code & कला logo"
-                className="h-7 w-auto object-contain"
+                width={512}
+                height={313}
+                className="ck-logo-light h-7 w-auto object-contain"
               />
             </div>
             <div className="min-w-0">
@@ -1104,7 +1106,7 @@ export function AdminDashboardClient({
                 className="w-full rounded-xl bg-[#F7F3ED] border border-[#242424]/15 px-3.5 py-2.5 text-sm"
               />
               <input
-                placeholder="Live Demo URL (optional, e.g., /demo/royal-udaipur-wedding or https://...)"
+                placeholder="Live Demo URL (optional, e.g., https://...)"
                 value={portForm.demo_url}
                 onChange={(e) =>
                   setPortForm({ ...portForm, demo_url: e.target.value })
@@ -1693,21 +1695,6 @@ export function AdminDashboardClient({
                     setSettingsForm({
                       ...settingsForm,
                       pinterest_url: e.target.value,
-                    })
-                  }
-                  className="w-full rounded-xl bg-[#F7F3ED] border border-[#242424]/15 px-3.5 py-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5">
-                  LinkedIn URL
-                </label>
-                <input
-                  value={settingsForm.linkedin_url}
-                  onChange={(e) =>
-                    setSettingsForm({
-                      ...settingsForm,
-                      linkedin_url: e.target.value,
                     })
                   }
                   className="w-full rounded-xl bg-[#F7F3ED] border border-[#242424]/15 px-3.5 py-2.5 text-sm"

@@ -230,78 +230,7 @@ function makeDemoInvite(
 }
 
 files["demo-royal-wedding.svg"] = makeDemoInvite("Royal Wedding Sample", "Aarav & Meera", "Udaipur · 18–20 December", "#F7F3ED", "#FFFFFF", "#B9684B");
-files["demo-traditional-wedding.svg"] = makeDemoInvite("Traditional Indian Sample", "Rohan & Ananya", "Jaipur · Shubh Vivah", "#FDF7EE", "#FFFFFF", "#C98A2B");
-files["demo-floral-wedding.svg"] = makeDemoInvite("Floral Garden Sample", "Kabir & Tara", "Alibaug · Botanical Vows", "#F7F3ED", "#FFFFFF", "#6E7F6B");
-files["demo-minimal-wedding.svg"] = makeDemoInvite("Minimalist Wedding Sample", "Dev & Rhea", "Goa · Editorial Edition", "#F7F3ED", "#FFFFFF", "#242424");
 files["demo-first-birthday.svg"] = makeDemoInvite("First Birthday Sample", "Vihaan Turns One", "Little Star Celebration", "#FBF5EC", "#FFFFFF", "#D98B6C");
-files["demo-princess-birthday.svg"] = makeDemoInvite("Princess Theme Sample", "Myra's Royal 5th", "Enchanted Castle Party", "#FDF4F2", "#FFFFFF", "#C97A7E");
-files["demo-adult-birthday.svg"] = makeDemoInvite("Milestone 30th Sample", "Nikhil's 30th", "Velvet & Gold Soirée", "#242424", "#2F2D2B", "#D9B382", "#F7F3ED");
-files["demo-engagement.svg"] = makeDemoInvite("Engagement Sample", "Siddharth & Diya", "Ring Ceremony · Save The Date", "#F7F3ED", "#FFFFFF", "#A85C46");
-files["demo-anniversary.svg"] = makeDemoInvite("Silver Jubilee Sample", "Rajesh & Sunita", "25 Years of Togetherness", "#F7F3ED", "#FFFFFF", "#8C929A");
-files["demo-housewarming.svg"] = makeDemoInvite("Griha Pravesh Sample", "The Kulkarni Home", "Housewarming & Pooja", "#F7F3ED", "#FFFFFF", "#5E7258");
-files["demo-baby-shower.svg"] = makeDemoInvite("Baby Shower Sample", "Oh Baby!", "Botanical Brunch Celebration", "#F7F3ED", "#FFFFFF", "#C98D73");
-
-files["portfolio-web-ceramics.svg"] = wrapSvg(`
-  ${mandalaCorner(700, 90, 130, "#B9684B", 0.14)}
-  <rect x="86" y="70" width="628" height="420" rx="20" fill="#FFFFFF" stroke="#242424" stroke-opacity="0.12" stroke-width="1.5"/>
-  <rect x="86" y="70" width="628" height="44" rx="20" fill="#242424"/>
-  <rect x="86" y="96" width="628" height="18" fill="#242424"/>
-  <text x="122" y="98" fill="#F7F3ED" font-family="Georgia, serif" font-size="14" letter-spacing="2">MITTI STUDIO</text>
-  <text x="126" y="182" fill="#B9684B" font-family="sans-serif" font-size="11" letter-spacing="3">HANDCRAFTED STONEWARE</text>
-  <text x="126" y="226" fill="#242424" font-family="Georgia, serif" font-size="34">Earth, Fire &amp; Form.</text>
-  <rect x="126" y="252" width="230" height="9" rx="4.5" fill="#242424" fill-opacity="0.25"/>
-  <rect x="126" y="272" width="188" height="9" rx="4.5" fill="#242424" fill-opacity="0.18"/>
-  <rect x="126" y="308" width="144" height="40" rx="20" fill="#B9684B"/>
-  <text x="198" y="333" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12">EXPLORE COLLECTION</text>
-  <rect x="424" y="148" width="248" height="304" rx="16" fill="#F7F3ED"/>
-  <ellipse cx="548" cy="368" rx="68" ry="18" fill="#242424" fill-opacity="0.08"/>
-  <path d="M510 250 C492 290 498 352 548 356 C598 352 604 290 586 250 Z" fill="#B9684B" fill-opacity="0.82"/>
-  <ellipse cx="548" cy="250" rx="38" ry="10" fill="#8C4932"/>
-`);
-
-files["portfolio-web-arch.svg"] = wrapSvg(`
-  <rect x="86" y="70" width="628" height="420" rx="20" fill="#FFFFFF" stroke="#242424" stroke-opacity="0.12" stroke-width="1.5"/>
-  <rect x="86" y="70" width="628" height="44" rx="20" fill="#F7F3ED"/>
-  <text x="122" y="98" fill="#242424" font-family="sans-serif" font-size="12" font-weight="600" letter-spacing="3">STUDIO VASTU</text>
-  <rect x="122" y="144" width="256" height="310" rx="12" fill="#242424"/>
-  <path d="M250 186 L342 260 L342 420 L158 420 L158 260 Z" stroke="#F7F3ED" stroke-opacity="0.45" stroke-width="1.5"/>
-  <line x1="250" y1="186" x2="250" y2="420" stroke="#B9684B" stroke-width="1.5"/>
-  <text x="412" y="210" fill="#B9684B" font-family="sans-serif" font-size="10.5" letter-spacing="3">ARCHITECTURE PORTFOLIO</text>
-  <text x="412" y="256" fill="#242424" font-family="Georgia, serif" font-size="30">Quiet Spaces,</text>
-  <text x="412" y="294" fill="#242424" font-family="Georgia, serif" font-size="30">Timeless Light.</text>
-  <rect x="412" y="328" width="248" height="8" rx="4" fill="#242424" fill-opacity="0.22"/>
-  <rect x="412" y="346" width="202" height="8" rx="4" fill="#242424" fill-opacity="0.16"/>
-  <rect x="412" y="388" width="136" height="38" rx="19" fill="#242424"/>
-  <text x="480" y="411" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11">VIEW PROJECTS</text>
-`);
-
-files["portfolio-brand-kesar.svg"] = wrapSvg(`
-  ${mandalaCorner(690, 470, 150, "#B9684B", 0.14)}
-  <rect x="92" y="84" width="290" height="392" rx="20" fill="#242424"/>
-  <circle cx="237" cy="240" r="64" stroke="#D9A760" stroke-width="1.5"/>
-  <text x="237" y="254" text-anchor="middle" fill="#F7F3ED" font-family="Georgia, serif" font-size="42">K</text>
-  <text x="237" y="344" text-anchor="middle" fill="#F7F3ED" font-family="Georgia, serif" font-size="22" letter-spacing="3">KESAR &amp; CLAY</text>
-  <text x="237" y="370" text-anchor="middle" fill="#D9A760" font-family="sans-serif" font-size="10" letter-spacing="3">BOTANICAL SKINCARE</text>
-  <rect x="412" y="84" width="296" height="184" rx="18" fill="#FFFFFF" stroke="#242424" stroke-opacity="0.1"/>
-  <rect x="440" y="114" width="54" height="124" rx="10" fill="#B9684B"/>
-  <rect x="506" y="114" width="54" height="124" rx="10" fill="#D9A760"/>
-  <rect x="572" y="114" width="54" height="124" rx="10" fill="#242424"/>
-  <rect x="638" y="114" width="44" height="124" rx="10" fill="#F7F3ED" stroke="#242424" stroke-opacity="0.12"/>
-  <rect x="412" y="292" width="296" height="184" rx="18" fill="#B9684B"/>
-  <text x="444" y="366" fill="#FFFFFF" font-family="Georgia, serif" font-size="28">Identity Suite</text>
-  <text x="444" y="400" fill="#F7F3ED" fill-opacity="0.85" font-family="sans-serif" font-size="12">Logo · Packaging · Social Kit</text>
-`);
-
-files["portfolio-brand-stationery.svg"] = wrapSvg(`
-  <rect x="112" y="92" width="330" height="206" rx="16" fill="#242424"/>
-  <text x="150" y="168" fill="#F7F3ED" font-family="Georgia, serif" font-size="30">Atelier Kala</text>
-  <text x="150" y="198" fill="#B9684B" font-family="sans-serif" font-size="11" letter-spacing="3">MONOGRAM &amp; PRINT SUITE</text>
-  <line x1="150" y1="226" x2="290" y2="226" stroke="#F7F3ED" stroke-opacity="0.25"/>
-  <rect x="358" y="236" width="330" height="206" rx="16" fill="#FFFFFF" stroke="#B9684B" stroke-opacity="0.4" stroke-width="1.5"/>
-  <circle cx="523" cy="316" r="36" stroke="#B9684B" stroke-width="1.5"/>
-  <text x="523" y="326" text-anchor="middle" fill="#242424" font-family="Georgia, serif" font-size="24">AK</text>
-  <text x="523" y="388" text-anchor="middle" fill="#242424" fill-opacity="0.65" font-family="sans-serif" font-size="11" letter-spacing="2.5">STATIONERY &amp; COLLATERAL</text>
-`);
 
 for (const [name, svg] of Object.entries(files)) {
   fs.writeFileSync(path.join(outDir, name), svg, "utf8");

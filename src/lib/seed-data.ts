@@ -19,9 +19,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   location: "Mumbai,India · Serving Clients Worldwide",
   working_hours: "Mon – Sat, 10:00 AM – 7:00 PM IST",
   instagram_url: "https://www.instagram.com/codeandkala?lqvp=MWtzOGd0ZG03ZG94MQ%3D%3D&utm_source=qr",
-  behance_url: "https://behance.net/codeandkala",
-  pinterest_url: "https://pinterest.com/codeandkala",
-  linkedin_url: "https://linkedin.com/company/codeandkala",
+  behance_url: "https://www.behance.net/codeandkala",
+  pinterest_url: "https://www.pinterest.com/codeandkala/",
+  linkedin_url: "",
   youtube_url: "",
 };
 
@@ -184,8 +184,26 @@ export const INITIAL_CATEGORIES = [
   },
 ];
 
+/** Sample portfolio rows that were seeded without a deployed live demo. */
+export const UNDEPLOYED_SAMPLE_SLUGS = [
+  "royal-udaipur-wedding",
+  "marigold-traditional-wedding",
+  "botanical-floral-wedding",
+  "atelier-minimal-wedding",
+  "little-star-first-birthday",
+  "royal-princess-birthday",
+  "soiree-thirty-birthday",
+  "eternal-promise-engagement",
+  "silver-jubilee-25",
+  "griha-pravesh-warm-home",
+  "blooming-baby-shower",
+  "mitti-ceramics-studio",
+  "aarav-architect-portfolio",
+  "kesar-botanicals-branding",
+  "kala-stationery-suite",
+] as const;
+
 export const INITIAL_PORTFOLIO_ITEMS = [
-  // Featured Live Vercel Sample Projects
   {
     slug: "wedding-invitation-live-demo",
     title: "Wedding Invitation — Live Showcase",
@@ -206,6 +224,25 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     sort_order: 0,
   },
   {
+    slug: "royal-palace-wedding-live-demo",
+    title: "Royal Palace Wedding — Live Showcase",
+    type: "invitation" as const,
+    category_slug: "wedding",
+    category_label: "Wedding Invitations",
+    subcategory: "Royal Wedding",
+    short_description:
+      "Royal Udaipur wedding invitation website with family blessings, multi-day ceremony schedule, venue details, countdown, and mobile-first sharing.",
+    description:
+      "A live interactive royal palace wedding invitation website sample crafted by Code & कला. Explore the full Udaipur celebration experience including Mehendi, Sangeet, Haldi, Shubh Vivah, reception details, and effortless WhatsApp sharing.",
+    image_url: "/artwork/demo-royal-palace-wedding.svg",
+    demo_url: "https://weddinginvitationdemo2.vercel.app/",
+    is_sample: true,
+    is_featured: true,
+    tags: ["Live Demo", "Royal Wedding", "Udaipur", "Interactive"],
+    palette: ["#F7F3ED", "#8B3A3A", "#D4A857", "#242424"],
+    sort_order: 1,
+  },
+  {
     slug: "5-year-baby-birthday-invitation",
     title: "5th Birthday Celebration — Live Showcase",
     type: "invitation" as const,
@@ -222,305 +259,6 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     is_featured: true,
     tags: ["Live Demo", "5th Birthday", "Kids Birthday", "Interactive"],
     palette: ["#FBF5EC", "#D98B6C", "#E8B86D", "#242424"],
-    sort_order: 0,
-  },
-
-  // Wedding Invitation Samples
-  {
-    slug: "royal-udaipur-wedding",
-    title: "Udaipur Heritage Palace",
-    type: "invitation" as const,
-    category_slug: "wedding",
-    category_label: "Wedding Invitations",
-    subcategory: "Royal Wedding",
-    short_description:
-      "Regal Rajasthani jharokha arches, warm gold-terracotta palette, 4-day ceremony itinerary, and live countdown.",
-    description:
-      "A sample luxury destination wedding invitation website inspired by Udaipur palace architecture. Features animated arches, family welcome note, Haldi, Sangeet, Pheras & Reception schedule, dress-code cards, and interactive RSVP.",
-    image_url: "/artwork/demo-royal-wedding.svg",
-    demo_url: "/demo/royal-udaipur-wedding",
-    is_sample: true,
-    is_featured: true,
-    tags: ["Royal Wedding", "Multi-Event", "Countdown", "RSVP"],
-    palette: ["#F7F3ED", "#B9684B", "#7A2E2E", "#D4A857"],
-    sort_order: 1,
-  },
-  {
-    slug: "marigold-traditional-wedding",
-    title: "Shubh Vivah Marigold",
-    type: "invitation" as const,
-    category_slug: "wedding",
-    category_label: "Wedding Invitations",
-    subcategory: "Traditional Indian Wedding",
-    short_description:
-      "Sacred mandala motifs, lotus accents, bilingual-ready blessings header, and family host directory.",
-    description:
-      "A sample traditional Indian wedding invitation website celebrating heritage motifs with contemporary mobile clarity. Includes auspicious Ganesh Vandana header, ceremony timings, venue map links, and WhatsApp share button.",
-    image_url: "/artwork/demo-traditional-wedding.svg",
-    demo_url: "/demo/marigold-traditional-wedding",
-    is_sample: true,
-    is_featured: true,
-    tags: ["Traditional Indian", "Mandala Art", "Mobile-First"],
-    palette: ["#FDF7EE", "#B9684B", "#C98A2B", "#242424"],
     sort_order: 2,
-  },
-  {
-    slug: "botanical-floral-wedding",
-    title: "Ivory & Terracotta Botanical",
-    type: "invitation" as const,
-    category_slug: "wedding",
-    category_label: "Wedding Invitations",
-    subcategory: "Floral Wedding",
-    short_description:
-      "Delicate hand-drawn botanicals, editorial serif typography, couple story timeline, and garden venue guide.",
-    description:
-      "A sample floral wedding invitation crafted for daytime garden and vineyard weddings. Pairs soft ivory negative space with terracotta botanicals, acoustic ambiance notes, and effortless mobile RSVP.",
-    image_url: "/artwork/demo-floral-wedding.svg",
-    demo_url: "/demo/botanical-floral-wedding",
-    is_sample: true,
-    is_featured: false,
-    tags: ["Floral", "Editorial", "Story Timeline"],
-    palette: ["#F7F3ED", "#B9684B", "#6E7F6B", "#242424"],
-    sort_order: 3,
-  },
-  {
-    slug: "atelier-minimal-wedding",
-    title: "Atelier Minimalist Vows",
-    type: "invitation" as const,
-    category_slug: "wedding",
-    category_label: "Wedding Invitations",
-    subcategory: "Minimalist Wedding",
-    short_description:
-      "Clean architectural grid, refined monochrome-and-ivory typography, and understated luxury presentation.",
-    description:
-      "A sample minimalist wedding website for modern couples who love editorial magazine layouts. Crisp spacing, curated itinerary, hotel recommendations, and a distraction-free RSVP experience.",
-    image_url: "/artwork/demo-minimal-wedding.svg",
-    demo_url: "/demo/atelier-minimal-wedding",
-    is_sample: true,
-    is_featured: false,
-    tags: ["Minimalist", "Modern", "Luxury"],
-    palette: ["#FFFFFF", "#F7F3ED", "#242424", "#B9684B"],
-    sort_order: 4,
-  },
-
-  // Birthday Invitation Samples
-  {
-    slug: "little-star-first-birthday",
-    title: "Little Star First Birthday",
-    type: "invitation" as const,
-    category_slug: "birthday",
-    category_label: "Birthday Invitations",
-    subcategory: "First Birthday",
-    short_description:
-      "Storybook warm pastels, 12-month milestone gallery, cake-cutting countdown, and playful RSVP.",
-    description:
-      "A sample first birthday digital invitation designed for parents celebrating their baby's milestone year. Includes a month-by-month photo strip, party schedule, dress theme, and venue directions.",
-    image_url: "/artwork/demo-first-birthday.svg",
-    demo_url: "/demo/little-star-first-birthday",
-    is_sample: true,
-    is_featured: true,
-    tags: ["First Birthday", "Kids", "Milestone Gallery"],
-    palette: ["#FBF5EC", "#D98B6C", "#E8B86D", "#242424"],
-    sort_order: 5,
-  },
-  {
-    slug: "royal-princess-birthday",
-    title: "Enchanted Princess Castle",
-    type: "invitation" as const,
-    category_slug: "birthday",
-    category_label: "Birthday Invitations",
-    subcategory: "Princess Theme",
-    short_description:
-      "Whimsical castle illustration, blush-gold palette, fairy-tale party activities, and gift-free note.",
-    description:
-      "A sample princess-themed birthday invitation website with illustrated castle arches, fun party schedule (magic show, crown crafting, cake ceremony), and instant WhatsApp RSVP.",
-    image_url: "/artwork/demo-princess-birthday.svg",
-    demo_url: "/demo/royal-princess-birthday",
-    is_sample: true,
-    is_featured: false,
-    tags: ["Princess Theme", "Kids Birthday", "Interactive"],
-    palette: ["#FDF4F2", "#C97A7E", "#D4A857", "#242424"],
-    sort_order: 6,
-  },
-  {
-    slug: "soiree-thirty-birthday",
-    title: "Velvet & Gold Milestone 30th",
-    type: "invitation" as const,
-    category_slug: "birthday",
-    category_label: "Birthday Invitations",
-    subcategory: "Adult Birthday",
-    short_description:
-      "Chic charcoal-and-champagne dinner invitation with cocktail menu preview and dress code.",
-    description:
-      "A sample adult birthday invitation tailored for milestone dinners, rooftop soirées, and intimate gatherings. Sleek dark typography, music playlist link, and one-tap RSVP.",
-    image_url: "/artwork/demo-adult-birthday.svg",
-    demo_url: null,
-    is_sample: true,
-    is_featured: false,
-    tags: ["Adult Birthday", "Minimal Birthday", "Evening Soirée"],
-    palette: ["#242424", "#F7F3ED", "#B9684B", "#D9B382"],
-    sort_order: 7,
-  },
-
-  // Engagement Invitation Samples
-  {
-    slug: "eternal-promise-engagement",
-    title: "Eternal Promise Ring Ceremony",
-    type: "invitation" as const,
-    category_slug: "engagement",
-    category_label: "Engagement Invitations",
-    subcategory: "Elegant Engagement",
-    short_description:
-      "Editorial Save-the-Date & engagement website with couple monogram, story cards, and countdown.",
-    description:
-      "A sample elegant engagement invitation featuring a custom serif monogram, how-we-met timeline, ring ceremony details, and easy guest confirmation.",
-    image_url: "/artwork/demo-engagement.svg",
-    demo_url: "/demo/eternal-promise-engagement",
-    is_sample: true,
-    is_featured: true,
-    tags: ["Elegant Engagement", "Save the Date", "Monogram"],
-    palette: ["#F7F3ED", "#B9684B", "#242424", "#E5D4C3"],
-    sort_order: 8,
-  },
-
-  // Anniversary Invitation Samples
-  {
-    slug: "silver-jubilee-25",
-    title: "25 Years of Grace — Silver Jubilee",
-    type: "invitation" as const,
-    category_slug: "anniversary",
-    category_label: "Anniversary Invitations",
-    subcategory: "Silver Jubilee",
-    short_description:
-      "Refined silver-and-ivory celebration site with 25-year journey timeline and family blessings wall.",
-    description:
-      "A sample Silver Jubilee anniversary website designed to celebrate 25 years of togetherness. Includes a decade-by-decade photo journey, dinner itinerary, and guest wishes section.",
-    image_url: "/artwork/demo-anniversary.svg",
-    demo_url: "/demo/silver-jubilee-25",
-    is_sample: true,
-    is_featured: true,
-    tags: ["Silver Jubilee", "Timeline", "Family Wishes"],
-    palette: ["#F7F3ED", "#8C929A", "#B9684B", "#242424"],
-    sort_order: 9,
-  },
-
-  // Special Occasions Samples
-  {
-    slug: "griha-pravesh-warm-home",
-    title: "Griha Pravesh — New Beginnings",
-    type: "invitation" as const,
-    category_slug: "special-occasions",
-    category_label: "Other Special Occasions",
-    subcategory: "Housewarming",
-    short_description:
-      "Warm terracotta toran artwork, pooja & lunch timings, new home address card, and Google Maps pin.",
-    description:
-      "A sample housewarming (Griha Pravesh) digital invitation website combining traditional mango-leaf toran illustration with modern address sharing and instant RSVP.",
-    image_url: "/artwork/demo-housewarming.svg",
-    demo_url: "/demo/griha-pravesh-warm-home",
-    is_sample: true,
-    is_featured: false,
-    tags: ["Housewarming", "Traditional", "Map Directions"],
-    palette: ["#F7F3ED", "#B9684B", "#5E7258", "#242424"],
-    sort_order: 10,
-  },
-  {
-    slug: "blooming-baby-shower",
-    title: "Oh Baby — Botanical Shower",
-    type: "invitation" as const,
-    category_slug: "special-occasions",
-    category_label: "Other Special Occasions",
-    subcategory: "Baby Shower",
-    short_description:
-      "Gentle neutral botanicals, brunch schedule, fun baby-prediction card, and effortless RSVP.",
-    description:
-      "A sample baby shower digital invitation crafted in warm ivory, sage, and terracotta tones with interactive party details and warm host notes.",
-    image_url: "/artwork/demo-baby-shower.svg",
-    demo_url: null,
-    is_sample: true,
-    is_featured: false,
-    tags: ["Baby Shower", "Naming Ceremony", "Botanical"],
-    palette: ["#F7F3ED", "#C98D73", "#7F917B", "#242424"],
-    sort_order: 11,
-  },
-
-  // Website Development Samples
-  {
-    slug: "mitti-ceramics-studio",
-    title: "Mitti Studio — Artisan Ceramics Website",
-    type: "website" as const,
-    category_slug: "business-website",
-    category_label: "Website Development",
-    subcategory: "Business Website",
-    short_description:
-      "Editorial e-commerce & studio showcase concept for a handcrafted Indian stoneware studio.",
-    description:
-      "A sample business website design showcasing editorial product storytelling, workshop booking flow, lookbook grids, and fast responsive performance.",
-    image_url: "/artwork/portfolio-web-ceramics.svg",
-    demo_url: null,
-    is_sample: true,
-    is_featured: true,
-    tags: ["Business Website", "Editorial UI", "Responsive"],
-    palette: ["#F7F3ED", "#B9684B", "#242424", "#D8C8B8"],
-    sort_order: 12,
-  },
-  {
-    slug: "aarav-architect-portfolio",
-    title: "Studio Vastu — Architecture Portfolio",
-    type: "website" as const,
-    category_slug: "portfolio-website",
-    category_label: "Website Development",
-    subcategory: "Portfolio Website",
-    short_description:
-      "Minimalist spatial portfolio concept featuring full-bleed project case studies and consultation booking.",
-    description:
-      "A sample architecture & interior design portfolio website built around generous whitespace, crisp typography, filterable project archives, and inquiry capture.",
-    image_url: "/artwork/portfolio-web-arch.svg",
-    demo_url: null,
-    is_sample: true,
-    is_featured: false,
-    tags: ["Portfolio Website", "Minimalist", "Case Studies"],
-    palette: ["#FFFFFF", "#F7F3ED", "#242424", "#B9684B"],
-    sort_order: 13,
-  },
-
-  // Branding & Graphic Design Samples
-  {
-    slug: "kesar-botanicals-branding",
-    title: "Kesar & Clay — Brand Identity System",
-    type: "branding" as const,
-    category_slug: "brand-identity",
-    category_label: "Graphic Design & Branding",
-    subcategory: "Brand Identity",
-    short_description:
-      "Complete logo suite, packaging typography, colour palette, and social media templates concept.",
-    description:
-      "A sample brand identity system demonstrating Code & कला's approach to logo design, custom monogram marks, tactile stationery, and cohesive digital brand guidelines.",
-    image_url: "/artwork/portfolio-brand-kesar.svg",
-    demo_url: null,
-    is_sample: true,
-    is_featured: true,
-    tags: ["Logo Design", "Brand Identity", "Packaging"],
-    palette: ["#F7F3ED", "#B9684B", "#242424", "#D9A760"],
-    sort_order: 14,
-  },
-  {
-    slug: "kala-stationery-suite",
-    title: "Atelier Monogram & Stationery Suite",
-    type: "branding" as const,
-    category_slug: "print-collateral",
-    category_label: "Graphic Design & Branding",
-    subcategory: "Business Cards & Collateral",
-    short_description:
-      "Bespoke monogram crest, textured business cards, brochure layout, and social launch kit concept.",
-    description:
-      "A sample branding & promotional design suite blending fine Indian line-art borders with crisp modern Swiss typography.",
-    image_url: "/artwork/portfolio-brand-stationery.svg",
-    demo_url: null,
-    is_sample: true,
-    is_featured: false,
-    tags: ["Business Cards", "Brochures", "Social Media"],
-    palette: ["#242424", "#F7F3ED", "#B9684B", "#FFFFFF"],
-    sort_order: 15,
   },
 ];

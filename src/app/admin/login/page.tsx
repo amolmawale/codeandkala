@@ -51,9 +51,11 @@ export default function AdminLoginPage() {
           </Link>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo.jpg"
+            src="/logo.png"
             alt="Code & कला logo"
-            className="ck-logo-light h-14 w-auto object-contain mx-auto mix-blend-multiply"
+            width={512}
+            height={313}
+            className="ck-logo-light h-14 w-auto object-contain mx-auto"
           />
           <BrandWordmark
             name="Code & कला"

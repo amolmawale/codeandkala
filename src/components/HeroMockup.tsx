@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Calendar, Globe, Palette, Sparkles } from "lucide-react";
 
 export function HeroMockup() {
@@ -99,8 +98,10 @@ export function HeroMockup() {
       </div>
 
       {/* Floating Mobile Digital Invitation Preview */}
-      <Link
-        href="/demo/royal-udaipur-wedding"
+      <a
+        href="https://weddinginvitationdemo1.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
         className="group block sm:absolute sm:-bottom-8 sm:-right-5 mt-4 sm:mt-0 w-full sm:w-56 rounded-[26px] bg-[#242424] p-2 shadow-2xl border border-[#B9684B]/40 hover:-translate-y-1 transition-transform animate-float-slow"
       >
         <div className="rounded-[20px] bg-[#F7F3ED] p-4 text-center space-y-2.5">
@@ -121,7 +122,7 @@ export function HeroMockup() {
             Open Live Sample Demo →
           </div>
         </div>
-      </Link>
+      </a>
 
       {/* Floating Palette Craft Pill */}
       <div className="hidden md:flex items-center gap-2.5 absolute -top-4 -left-4 rounded-2xl bg-white border border-[#242424]/10 px-4 py-2.5 shadow-lg">

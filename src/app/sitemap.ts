@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getInvitationCategories } from "@/lib/db";
-import { DEMO_SLUGS } from "@/lib/demos";
 import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -49,15 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: parseDate(cat.updated_at || cat.created_at),
       changeFrequency: "weekly",
       priority: 0.9,
-    });
-  }
-
-  for (const slug of DEMO_SLUGS) {
-    entries.push({
-      url: `${baseUrl}/demo/${slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
     });
   }
 
