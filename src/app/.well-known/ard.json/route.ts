@@ -1,17 +1,21 @@
-export const dynamic = "force-static";
+import { getSiteUrl } from "@/lib/seo";
 
-const MANIFEST = {
-  specVersion: "1.0",
-  host: {
-    displayName: "Code & कला (Code & Kala)",
-    identifier: "did:web:codeandkala.com",
-    documentationUrl: "https://codeandkala.com/llms.txt",
-  },
-  entries: [],
-};
+export const dynamic = "force-dynamic";
+
+function manifest() {
+  return {
+    specVersion: "1.0",
+    host: {
+      displayName: "Code & कला (Code & Kala)",
+      identifier: "did:web:codeandkala.com",
+      documentationUrl: `${getSiteUrl()}/llms.txt`,
+    },
+    entries: [],
+  };
+}
 
 export function GET() {
-  return Response.json(MANIFEST, {
+  return Response.json(manifest(), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",

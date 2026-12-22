@@ -35,7 +35,7 @@ jobs:
         run: npm run cf:build
         env:
           APP_ENV: live
-          NEXT_PUBLIC_SITE_URL: https://codeandkala.com
+          NEXT_PUBLIC_SITE_URL: https://www.codeandkala.com
           COOKIE_SECURE: "true"
           # Prisma generate fallback only during install/build tooling
           DATABASE_URL: file:./data/codeandkala.db

@@ -11,6 +11,7 @@ import {
   buildOrganizationJsonLd,
   DEFAULT_OG_IMAGE,
   getSiteUrl,
+  LIVE_SITE_URL,
   SITE_NAME,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -48,8 +49,11 @@ const notoDevanagari = Noto_Serif_Devanagari({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = getSiteUrl();
   return {
     ...baseMetadata,
+    metadataBase: new URL(siteUrl),
+    authors: [{ name: SITE_NAME, url: siteUrl }],
     // Keep development and preview copies out of search results.
     robots: isLive()
       ? undefined
@@ -58,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const baseMetadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(LIVE_SITE_URL),
   title: {
     default: "Code & कला (Code & Kala) — Digital Invitations & Website Development",
     template: "%s | Code & कला",
@@ -81,7 +85,7 @@ const baseMetadata: Metadata = {
     "creative digital agency Mumbai",
     "brand identity design",
   ],
-  authors: [{ name: SITE_NAME, url: getSiteUrl() }],
+  authors: [{ name: SITE_NAME, url: LIVE_SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "Creative Digital Agency",

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 import { createClient, type Client, type InValue } from "@libsql/client";
 import { getAppEnv } from "./env";
 import { hashPassword } from "./password";
@@ -147,14 +148,41 @@ async function initSchema(db: Client, remote: boolean) {
       email TEXT NOT NULL UNIQUE,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     )`,
+    `CREATE TABLE IF NOT EXISTS app_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    )`,
     `CREATE INDEX IF NOT EXISTS idx_portfolio_type ON portfolio_items(type)`,
     `CREATE INDEX IF NOT EXISTS idx_portfolio_category ON portfolio_items(category_slug)`,
     `CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries(status)`,
   ];
 
-  for (const sql of statements) {
-    await db.execute(sql);
+  await db.batch(statements, "write");
+}
+
+const SCHEMA_VERSION = "2026-12-22";
+
+async function readSchemaVersion(db: Client): Promise<string | null> {
+  try {
+    const res = await db.execute(
+      "SELECT value FROM app_meta WHERE key = 'schema_version'"
+    );
+    const value = res.rows[0]?.value;
+    return value == null ? null : String(value);
+  } catch {
+    return null;
   }
+}
+
+async function prepareDatabase(db: Client, remote: boolean) {
+  if ((await readSchemaVersion(db)) === SCHEMA_VERSION) return;
+  await initSchema(db, remote);
+  await seedDatabaseIfEmpty(db);
+  await db.execute({
+    sql: `INSERT INTO app_meta (key, value) VALUES ('schema_version', ?)
+          ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    args: [SCHEMA_VERSION],
+  });
 }
 
 async function insertSeedPortfolioItem(
@@ -365,8 +393,7 @@ export async function getDb(): Promise<Client> {
         `[Code & कला] APP_ENV=${getAppEnv()} · database: ${target}`
       );
       const db = createClient(config);
-      await initSchema(db, isRemoteUrl(config.url));
-      await seedDatabaseIfEmpty(db);
+      await prepareDatabase(db, isRemoteUrl(config.url));
       return db;
     })();
   }
@@ -407,7 +434,7 @@ export async function findAdminByEmail(
 
 // ---- Site Settings ----
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+async function loadSiteSettings(): Promise<SiteSettings> {
   const db = await getDb();
   const res = await db.execute(`SELECT key, value FROM site_settings`);
 
@@ -417,6 +444,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
   return merged as unknown as SiteSettings;
 }
+
+export const getSiteSettings = cache(loadSiteSettings);
 
 export async function updateSiteSettings(
   settings: Partial<SiteSettings>
@@ -432,7 +461,7 @@ export async function updateSiteSettings(
       });
     }
   }
-  return getSiteSettings();
+  return loadSiteSettings();
 }
 
 // ---- Services ----

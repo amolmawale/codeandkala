@@ -1,15 +1,36 @@
 import type { Metadata } from "next";
+import { isLive } from "./env";
 import type { SiteSettings } from "./types";
 
 export const DEFAULT_OG_IMAGE = "/og-image.png";
 export const SITE_NAME = "Code & कला (Code & Kala)";
 
+/** Host that currently serves the public site. The apex domain has no DNS address. */
+export const LIVE_SITE_URL = "https://www.codeandkala.com";
+
+function normalizeSiteUrl(raw: string): string {
+  return raw.trim().replace(/\/+$/, "");
+}
+
+function isLocalSiteUrl(url: string): boolean {
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(url);
+}
+
+function isApexSiteUrl(url: string): boolean {
+  return /^https?:\/\/codeandkala\.com$/i.test(url);
+}
+
 /**
  * Normalized canonical origin without trailing slash.
+ * Live responses never publish localhost, even if a local build baked that value in.
  */
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
+  const raw = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || "");
+  if (isLive()) {
+    if (!raw || isLocalSiteUrl(raw) || isApexSiteUrl(raw)) return LIVE_SITE_URL;
+    return raw;
+  }
+  return raw || "http://localhost:3000";
 }
 
 /**

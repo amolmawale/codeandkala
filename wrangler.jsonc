@@ -16,7 +16,7 @@
   // are added with `wrangler secret put` and must NOT be written here.
   "vars": {
     "APP_ENV": "live",
-    "NEXT_PUBLIC_SITE_URL": "https://codeandkala.com",
+    "NEXT_PUBLIC_SITE_URL": "https://www.codeandkala.com",
     "COOKIE_SECURE": "true",
     "DATABASE_URL": "libsql://codeandkala-codeandkala.aws-ap-south-1.turso.io",
     "NEXT_PUBLIC_SUPABASE_URL": "https://pnttjrjpxpuyqrobbqgo.supabase.co",

@@ -526,8 +526,8 @@ export function AdminDashboardClient({
               <img
                 src="/logo.png"
                 alt="Code & कला logo"
-                width={512}
-                height={313}
+                width={320}
+                height={196}
                 className="ck-logo-light h-7 w-auto object-contain"
               />
             </div>

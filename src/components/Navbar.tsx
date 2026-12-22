@@ -46,8 +46,8 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
           <img
             src="/logo.png"
             alt={`${settings.brand_name} logo`}
-            width={512}
-            height={313}
+            width={320}
+            height={196}
             className="ck-logo-light h-9 sm:h-11 w-auto object-contain shrink-0 group-hover:scale-[1.03] transition-transform"
           />
           <div className="leading-tight min-w-0">

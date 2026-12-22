@@ -28,8 +28,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 <img
                   src="/logo.png"
                   alt={`${settings.brand_name} logo`}
-                  width={512}
-                  height={313}
+                  width={320}
+                  height={196}
                   className="ck-logo-light h-9 w-auto object-contain"
                 />
               </div>

@@ -53,8 +53,8 @@ export default function AdminLoginPage() {
           <img
             src="/logo.png"
             alt="Code & कला logo"
-            width={512}
-            height={313}
+            width={320}
+            height={196}
             className="ck-logo-light h-14 w-auto object-contain mx-auto"
           />
           <BrandWordmark
