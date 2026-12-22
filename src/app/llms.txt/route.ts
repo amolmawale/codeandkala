@@ -26,6 +26,8 @@ export function GET() {
 
 - [Wedding invitation live demo](https://weddinginvitationdemo1.vercel.app/)
 - [Royal palace wedding live demo](https://weddinginvitationdemo2.vercel.app/)
+- [Floral wedding live demo](https://floralwedding1.vercel.app/)
+- [Minimalist wedding live demo](https://minimalistwedding1.vercel.app/)
 - [5th birthday invitation live demo](https://birthdayinvitation5yearsdemo1.vercel.app/)
 
 ## Pages

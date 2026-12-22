@@ -160,7 +160,7 @@ async function initSchema(db: Client, remote: boolean) {
   await db.batch(statements, "write");
 }
 
-const SCHEMA_VERSION = "2026-12-22";
+const SCHEMA_VERSION = "2026-12-22.2";
 
 async function readSchemaVersion(db: Client): Promise<string | null> {
   try {
@@ -229,6 +229,13 @@ async function removeUndeployedSamplePortfolio(db: Client) {
     );
     if (existing === 0) {
       await insertSeedPortfolioItem(db, item);
+    } else {
+      await db.execute({
+        sql: `UPDATE portfolio_items
+              SET sort_order = ?, updated_at = datetime('now')
+              WHERE slug = ? AND sort_order != ?`,
+        args: [item.sort_order, item.slug, item.sort_order],
+      });
     }
   }
 }

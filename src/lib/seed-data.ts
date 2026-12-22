@@ -243,6 +243,44 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     sort_order: 1,
   },
   {
+    slug: "floral-wedding-live-demo",
+    title: "Floral Wedding — Live Showcase",
+    type: "invitation" as const,
+    category_slug: "wedding",
+    category_label: "Wedding Invitations",
+    subcategory: "Floral Wedding",
+    short_description:
+      "Botanical wedding invitation website for Amelia & James, with a sealed envelope opening, garden timeline, venue details, and guest wishes.",
+    description:
+      "A live interactive floral wedding invitation website sample crafted by Code & कला. Open the Amelia & James invitation for The Willow & Rose Estate, including the couple story, ceremony timeline, dress notes, and effortless sharing.",
+    image_url: "/artwork/demo-floral-wedding.svg",
+    demo_url: "https://floralwedding1.vercel.app/",
+    is_sample: true,
+    is_featured: true,
+    tags: ["Live Demo", "Floral Wedding", "Garden Wedding", "Interactive"],
+    palette: ["#F8EDE8", "#C45C7A", "#8BAA7A", "#242424"],
+    sort_order: 2,
+  },
+  {
+    slug: "minimalist-wedding-live-demo",
+    title: "Minimalist Wedding — Live Showcase",
+    type: "invitation" as const,
+    category_slug: "wedding",
+    category_label: "Wedding Invitations",
+    subcategory: "Minimalist Wedding",
+    short_description:
+      "Editorial minimalist wedding invitation website for Tara & Kabir, with a three-day Udaipur celebration, venue details, RSVP, and guest wishes.",
+    description:
+      "A live interactive minimalist wedding invitation website sample crafted by Code & कला. Explore the Tara & Kabir invitation for Amrit Bagh Palace, including Haldi, Mehendi, Sangeet, ceremony, reception, and effortless sharing.",
+    image_url: "/artwork/demo-minimalist-wedding.svg",
+    demo_url: "https://minimalistwedding1.vercel.app/",
+    is_sample: true,
+    is_featured: true,
+    tags: ["Live Demo", "Minimalist Wedding", "Udaipur", "Interactive"],
+    palette: ["#F7F4EE", "#3F4A34", "#C4B89A", "#242424"],
+    sort_order: 3,
+  },
+  {
     slug: "5-year-baby-birthday-invitation",
     title: "5th Birthday Celebration — Live Showcase",
     type: "invitation" as const,
@@ -259,6 +297,6 @@ export const INITIAL_PORTFOLIO_ITEMS = [
     is_featured: true,
     tags: ["Live Demo", "5th Birthday", "Kids Birthday", "Interactive"],
     palette: ["#FBF5EC", "#D98B6C", "#E8B86D", "#242424"],
-    sort_order: 2,
+    sort_order: 4,
   },
 ];
