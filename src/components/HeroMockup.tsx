@@ -13,7 +13,7 @@ export function HeroMockup() {
       {/* Primary Desktop Agency / Website Mockup */}
       <div className="rounded-3xl bg-white border border-[#242424]/12 shadow-2xl shadow-[#242424]/8 overflow-hidden">
         {/* Browser Chrome */}
-        <div className="bg-[#242424] px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
+        <div className="ck-on-dark bg-[#242424] px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#B9684B]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#F7F3ED]/40" />
@@ -36,9 +36,9 @@ export function HeroMockup() {
                 <Sparkles className="w-3 h-3" />
                 Digital Craft
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl leading-tight text-[#242424]">
+              <p className="font-serif text-2xl sm:text-3xl leading-tight text-[#242424]">
                 Bespoke Web &amp; Celebration Experiences
-              </h3>
+              </p>
               <p className="text-xs text-[#4A4642] leading-relaxed">
                 Editorial layouts, fluid mobile responsiveness, and refined
                 Indian-modern visual storytelling.

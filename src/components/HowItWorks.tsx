@@ -60,7 +60,7 @@ export function HowItWorks() {
                   <div className="w-12 h-12 rounded-2xl bg-white border border-[#B9684B]/25 text-[#B9684B] flex items-center justify-center group-hover:bg-[#B9684B] group-hover:text-white transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="font-serif text-3xl text-[#242424]/20 group-hover:text-[#B9684B]/45 transition-colors">
+                  <span className="font-serif text-3xl text-[#6B6560] group-hover:text-[#9B5238] transition-colors">
                     {step.number}
                   </span>
                 </div>

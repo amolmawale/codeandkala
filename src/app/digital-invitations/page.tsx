@@ -229,6 +229,7 @@ export default async function DigitalInvitationsPage() {
                     >
                       View Designs
                       <ArrowRight className="w-3.5 h-3.5" />
+                      <span className="sr-only"> for {cat.name}</span>
                     </Link>
                     <Link
                       href={`/contact?service=${encodeURIComponent(
@@ -237,6 +238,7 @@ export default async function DigitalInvitationsPage() {
                       className="flex-1 inline-flex items-center justify-center rounded-full border border-[#B9684B] bg-white text-[#B9684B] px-4 py-2.5 text-xs font-semibold hover:bg-[#B9684B] hover:text-white transition-colors"
                     >
                       Request This Design
+                      <span className="sr-only"> for {cat.name}</span>
                     </Link>
                   </div>
                 </div>

@@ -300,7 +300,7 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-[#B9684B] mb-4">
+              <div className="ck-on-dark inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-[#B9684B] mb-4">
                 <Heart className="w-3.5 h-3.5" />
                 Signature Offering
               </div>
@@ -366,6 +366,7 @@ export default async function HomePage() {
                       className="flex-1 text-center rounded-full bg-white text-[#242424] py-2.5 text-xs font-semibold hover:bg-[#B9684B] hover:text-white transition-colors"
                     >
                       View Designs
+                      <span className="sr-only"> for {cat.name}</span>
                     </Link>
                     <Link
                       href={`/contact?service=${encodeURIComponent(
@@ -374,6 +375,7 @@ export default async function HomePage() {
                       className="flex-1 text-center rounded-full border border-white/25 text-white py-2.5 text-xs font-semibold hover:border-[#B9684B] hover:text-[#B9684B] transition-colors"
                     >
                       Request Design
+                      <span className="sr-only"> for {cat.name}</span>
                     </Link>
                   </div>
                 </div>

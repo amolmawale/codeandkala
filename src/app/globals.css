@@ -143,7 +143,8 @@ html[data-theme="dark"] .text-\[\#242424\]\/80 {
 html[data-theme="dark"] .text-\[\#4A4642\],
 html[data-theme="dark"] .text-\[\#4A4642\]\/80,
 html[data-theme="dark"] .text-\[\#242424\]\/70,
-html[data-theme="dark"] .text-\[\#242424\]\/20 {
+html[data-theme="dark"] .text-\[\#242424\]\/20,
+html[data-theme="dark"] .text-\[\#6B6560\] {
   color: #BDB4A8 !important;
 }
 
@@ -176,4 +177,40 @@ html[data-theme="dark"] .ck-logo-light {
   background-color: #FFFFFF;
   padding: 4px 6px;
   border-radius: 10px;
+}
+
+/* WCAG AA contrast: brand terracotta is too light for small text and white labels.
+   #9B5238 passes 4.5:1 on ivory and white. Dark surfaces use the lighter #E6A991. */
+.text-\[\#B9684B\] {
+  color: #9B5238;
+}
+
+.hover\:text-\[\#B9684B\]:hover,
+.group:hover .group-hover\:text-\[\#B9684B\] {
+  color: #9B5238;
+}
+
+.bg-\[\#B9684B\] {
+  background-color: #9B5238;
+}
+
+.hover\:bg-\[\#B9684B\]:hover,
+.group:hover .group-hover\:bg-\[\#B9684B\] {
+  background-color: #9B5238;
+}
+
+.ck-on-dark.text-\[\#B9684B\],
+.ck-on-dark .text-\[\#B9684B\],
+footer .text-\[\#B9684B\] {
+  color: #E6A991;
+}
+
+footer .hover\:text-\[\#B9684B\]:hover {
+  color: #E6A991;
+}
+
+html[data-theme="dark"] .text-\[\#B9684B\],
+html[data-theme="dark"] .hover\:text-\[\#B9684B\]:hover,
+html[data-theme="dark"] .group:hover .group-hover\:text-\[\#B9684B\] {
+  color: #E6A991 !important;
 }

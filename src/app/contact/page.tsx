@@ -71,7 +71,7 @@ export default async function ContactPage({
 
           {/* Right Direct Contact Sidebar */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="rounded-3xl bg-[#242424] text-[#F7F3ED] p-7 space-y-5">
+            <div className="ck-on-dark rounded-3xl bg-[#242424] text-[#F7F3ED] p-7 space-y-5">
               <div>
                 <p className="text-xs uppercase tracking-[0.22em] text-[#B9684B] font-semibold">
                   Direct Channels

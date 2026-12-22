@@ -100,6 +100,7 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
               >
                 Live Demo
                 <ExternalLink className="w-3.5 h-3.5" />
+                <span className="sr-only"> of {item.title}</span>
               </a>
             ) : (
               <Link
@@ -108,6 +109,7 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
               >
                 Live Demo
                 <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="sr-only"> of {item.title}</span>
               </Link>
             ))}
 
@@ -118,6 +120,7 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
             } inline-flex items-center justify-center gap-1.5 rounded-full border border-[#B9684B] text-[#B9684B] px-4 py-2.5 text-xs font-semibold hover:bg-[#B9684B] hover:text-white transition-colors`}
           >
             Enquire Now
+            <span className="sr-only"> about {item.title}</span>
           </Link>
         </div>
       </div>

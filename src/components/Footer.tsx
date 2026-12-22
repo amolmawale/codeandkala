@@ -73,9 +73,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
           {/* Digital Invitations Links */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
               Digital Invitations
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-[#F7F3ED]/75">
               <li>
                 <Link
@@ -122,9 +122,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
           {/* Agency Links */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
               Agency
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-[#F7F3ED]/75">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
@@ -168,9 +168,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
           {/* Newsletter & Social */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-[#B9684B] font-semibold">
               Stay Inspired
-            </h3>
+            </h2>
             <p className="text-sm text-[#F7F3ED]/70">
               Receive seasonal invitation releases and creative studio notes.
             </p>
